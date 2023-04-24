@@ -1,3 +1,29 @@
+# Bodeguita Initial Set up.
+
+## Requirements
+- Install Docker Desktop for Mac or Windows. [Docker installation](https://docs.docker.com/get-docker/)
+- DDEV tool installed locally. [DDEV Installation](https://ddev.readthedocs.io/en/latest/users/install/ddev-installation/)
+- Git installed locally. [Git Installation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+
+## Preinstallation
+- Create a Pantheon account. [Pantheon Account](https://pantheon.io/register)
+- Ask to be added to workspace. [Bodeguita Workspace](https://dashboard.pantheon.io/workspace/c7c215f0-740b-4604-8c76-74fd2c845aef/home)
+- Create a [Machine Toke](https://dashboard.pantheon.io/personal-settings/machine-tokens) in Pantheon.
+- Create an SSH key in your local machine and added it to pantheon. Follow this guide [SSH Key](https://docs.pantheon.io/ssh-keys)
+
+## Installation
+- Clone the repository locally. [Clone with GIT](https://dashboard.pantheon.io/sites/6506d7af-d4ab-47b9-9132-0e4dd1bdcc31#dev/code)
+- Copy config.local.yaml.example to config.local.yaml and add the machine token.
+- Run `ddev start` to start the project.
+- Run `ddev composer install` to install the dependencies.
+- Run 'ddev auth sss' to authenticate with Pantheon.
+- Download the db from the Pantheon site and import it to the local environment.`ddev pull pantheon`
+- Run `ddev drush cr` to clear the cache.
+- Run `ddev drush uli` to get the login link. 
+
+## Drupal tools
+- [Drush](https://www.drush.org/en/master/) Cheat Sheet. [Drush Cheat Sheet](https://drushcommands.com/drush-9x/)
+
 # Composer-enabled Drupal template
 
 This is Pantheon's recommended starting point for forking new [Drupal](https://www.drupal.org/) upstreams
