@@ -21,8 +21,9 @@
 - Run `ddev drush cr` to clear the cache.
 - Run `ddev drush uli` to get the login link. 
 
-## Drupal tools
+## Develop tools
 - [Drush](https://www.drush.org/en/master/) Cheat Sheet. [Drush Cheat Sheet](https://drushcommands.com/drush-9x/)
+- [Xdebug](https://xdebug.org/) to enable it run `ddev xdebug on` and for disable run `ddev xdebug off` 
 
 # Composer-enabled Drupal template
 
