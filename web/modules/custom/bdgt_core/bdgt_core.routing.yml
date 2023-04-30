@@ -13,3 +13,11 @@ entity.boat.settings:
     _title: 'Boat'
   requirements:
     _permission: 'administer boat'
+
+entity.island.settings:
+  path: 'admin/structure/island'
+  defaults:
+    _form: '\Drupal\bdgt_core\Form\IslandSettingsForm'
+    _title: 'Island'
+  requirements:
+    _permission: 'administer island'

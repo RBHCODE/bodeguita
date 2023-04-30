@@ -9,3 +9,9 @@ boat.add_form:
   route_name: entity.boat.add_form
   appears_on:
     - entity.boat.collection
+
+island.add_form:
+  title: 'Add island'
+  route_name: entity.island.add_form
+  appears_on:
+    - entity.island.collection

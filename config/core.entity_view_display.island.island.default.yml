@@ -1,0 +1,40 @@
+uuid: 5386dcf3-bc20-40a6-83e4-3d456b38baf5
+langcode: en
+status: true
+dependencies:
+  module:
+    - bdgt_core
+    - text
+id: island.island.default
+targetEntityType: island
+bundle: island
+mode: default
+content:
+  description:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  label:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  status:
+    type: boolean
+    label: above
+    settings:
+      format: enabled-disabled
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  created: true
+  uid: true

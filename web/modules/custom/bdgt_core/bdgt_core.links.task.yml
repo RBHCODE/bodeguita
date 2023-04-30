@@ -43,3 +43,26 @@ entity.boat.collection:
   route_name: entity.boat.collection
   base_route: system.admin_content
   weight: 10
+
+entity.island.settings:
+  title: 'Settings'
+  route_name: entity.island.settings
+  base_route: entity.island.settings
+entity.island.view:
+  title: 'View'
+  route_name: entity.island.canonical
+  base_route: entity.island.canonical
+entity.island.edit_form:
+  title: 'Edit'
+  route_name: entity.island.edit_form
+  base_route: entity.island.canonical
+entity.island.delete_form:
+  title: 'Delete'
+  route_name: entity.island.delete_form
+  base_route: entity.island.canonical
+  weight: 10
+entity.island.collection:
+  title: 'Islands'
+  route_name: entity.island.collection
+  base_route: system.admin_content
+  weight: 10

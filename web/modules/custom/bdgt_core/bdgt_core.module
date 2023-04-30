@@ -21,6 +21,9 @@ function bdgt_core_theme() {
     'boat' => [
       'render element' => 'elements',
     ],
+    'island' => [
+      'render element' => 'elements',
+    ],
   ];
 }
 
@@ -61,6 +64,24 @@ function template_preprocess_boat(array &$variables) {
 }
 
 /**
+ * Prepares variables for island templates.
+ *
+ * Default template: island.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - elements: An associative array containing the island information and any
+ *     fields attached to the entity.
+ *   - attributes: HTML attributes for the containing element.
+ */
+function template_preprocess_island(array &$variables) {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  foreach (Element::children($variables['elements']) as $key) {
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+}
+
+/**
  * Implements hook_user_cancel().
  */
 function bdgt_core_user_cancel($edit, UserInterface $account, $method) {
@@ -86,6 +107,16 @@ function bdgt_core_user_cancel($edit, UserInterface $account, $method) {
         $boat->set('status', FALSE);
         $boat->save();
       }
+      // Unpublish islands.
+      $storage = \Drupal::entityTypeManager()->getStorage('island');
+      $island_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->condition('status', 1)
+        ->execute();
+      foreach ($storage->loadMultiple($island_ids) as $island) {
+        $island->set('status', FALSE);
+        $island->save();
+      }
       break;
 
     case 'user_cancel_reassign':
@@ -106,6 +137,15 @@ function bdgt_core_user_cancel($edit, UserInterface $account, $method) {
       foreach ($storage->loadMultiple($boat_ids) as $boat) {
         $boat->setOwnerId(0);
         $boat->save();
+      }
+      // Anonymize islands.
+      $storage = \Drupal::entityTypeManager()->getStorage('island');
+      $island_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->execute();
+      foreach ($storage->loadMultiple($island_ids) as $island) {
+        $island->setOwnerId(0);
+        $island->save();
       }
       break;
   }
@@ -138,6 +178,16 @@ function bdgt_core_user_predelete(UserInterface $account) {
   foreach (array_keys($boat_ids) as $revision_id) {
     $storage->deleteRevision($revision_id);
   }
+  // Delete islands.
+  $storage = \Drupal::entityTypeManager()->getStorage('island');
+  $island_ids = $storage->getQuery()
+    ->condition('uid', $account->id())
+    ->execute();
+  $islands = $storage->loadMultiple($island_ids);
+  $storage->delete($islands);
 }
+
+
+
 
 

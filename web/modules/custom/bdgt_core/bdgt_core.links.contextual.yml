@@ -19,3 +19,14 @@ entity.boat.delete_form:
   group: boat
   title: Delete
   weight: 10
+
+entity.island.edit_form:
+  route_name: entity.island.edit_form
+  group: island
+  title: Edit
+
+entity.island.delete_form:
+  route_name: entity.island.delete_form
+  group: island
+  title: Delete
+  weight: 10

@@ -21,3 +21,15 @@ view boat:
   title: View boat
 edit boat:
   title: Edit boat
+
+administer island:
+  title: 'Administer island settings'
+  restrict access: true
+delete island:
+  title: Delete island
+create island:
+  title: Create island
+view island:
+  title: View island
+edit island:
+  title: Edit island

@@ -19,3 +19,14 @@ entity.boat.collection:
   description: 'List of boats.'
   route_name: entity.boat.collection
   parent: system.admin_content
+
+entity.island.settings:
+  title: 'Island'
+  description: 'Configure an Island entity type.'
+  route_name:  entity.island.settings
+  parent: system.admin_structure
+entity.island.collection:
+  title: 'Islands'
+  description: 'List of islands.'
+  route_name: entity.island.collection
+  parent: system.admin_content
