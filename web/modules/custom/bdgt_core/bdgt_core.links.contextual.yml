@@ -8,3 +8,14 @@ entity.operator.delete_form:
   group: operator
   title: Delete
   weight: 10
+
+entity.boat.edit_form:
+  route_name: entity.boat.edit_form
+  group: boat
+  title: Edit
+
+entity.boat.delete_form:
+  route_name: entity.boat.delete_form
+  group: boat
+  title: Delete
+  weight: 10

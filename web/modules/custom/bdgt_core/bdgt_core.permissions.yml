@@ -9,3 +9,15 @@ view operator:
   title: View operator
 edit operator:
   title: Edit operator
+
+administer boat:
+  title: 'Administer boat settings'
+  restrict access: true
+delete boat:
+  title: Delete boat
+create boat:
+  title: Create boat
+view boat:
+  title: View boat
+edit boat:
+  title: Edit boat

@@ -20,3 +20,26 @@ entity.operator.collection:
   route_name: entity.operator.collection
   base_route: system.admin_content
   weight: 10
+
+entity.boat.settings:
+  title: 'Settings'
+  route_name: entity.boat.settings
+  base_route: entity.boat.settings
+entity.boat.view:
+  title: 'View'
+  route_name: entity.boat.canonical
+  base_route: entity.boat.canonical
+entity.boat.edit_form:
+  title: 'Edit'
+  route_name: entity.boat.edit_form
+  base_route: entity.boat.canonical
+entity.boat.delete_form:
+  title: 'Delete'
+  route_name: entity.boat.delete_form
+  base_route: entity.boat.canonical
+  weight: 10
+entity.boat.collection:
+  title: 'boats'
+  route_name: entity.boat.collection
+  base_route: system.admin_content
+  weight: 10

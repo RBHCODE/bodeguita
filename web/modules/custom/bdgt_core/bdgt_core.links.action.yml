@@ -3,3 +3,9 @@ operator.add_form:
   route_name: entity.operator.add_form
   appears_on:
     - entity.operator.collection
+
+boat.add_form:
+  title: 'Add boat'
+  route_name: entity.boat.add_form
+  appears_on:
+    - entity.boat.collection

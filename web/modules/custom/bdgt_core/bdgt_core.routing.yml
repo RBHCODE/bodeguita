@@ -5,3 +5,11 @@ entity.operator.settings:
     _title: 'Operator'
   requirements:
     _permission: 'administer operator'
+
+entity.boat.settings:
+  path: 'admin/structure/boat'
+  defaults:
+    _form: '\Drupal\bdgt_core\Form\BoatSettingsForm'
+    _title: 'boat'
+  requirements:
+    _permission: 'administer boat'
