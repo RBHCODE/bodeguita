@@ -1,0 +1,38 @@
+uuid: 510495d6-a590-4896-ac89-198e6d9a3006
+langcode: en
+status: true
+dependencies:
+  module:
+    - bdgt_dock
+    - text
+id: section.section.default
+targetEntityType: section
+bundle: section
+mode: default
+content:
+  description:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  label:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 2
+    region: content
+    settings:
+      display_label: false
+    third_party_settings: {  }
+hidden:
+  created: true
+  uid: true

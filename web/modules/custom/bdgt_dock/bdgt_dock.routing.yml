@@ -9,7 +9,7 @@ entity.dock.settings:
 entity.section.settings:
   path: 'admin/structure/section'
   defaults:
-    _form: '\Drupal\bdgt_dock\Form\sectionSettingsForm'
+    _form: '\Drupal\bdgt_dock\Form\SectionSettingsForm'
     _title: 'Section'
   requirements:
     _permission: 'administer Section'

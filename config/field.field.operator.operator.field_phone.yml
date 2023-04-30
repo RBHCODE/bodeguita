@@ -1,0 +1,24 @@
+uuid: 368216dd-bbbf-4573-b18a-b6042864c0e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.operator.field_phone
+  module:
+    - bdgt_core
+    - phone_number
+id: operator.operator.field_phone
+field_name: field_phone
+entity_type: operator
+bundle: operator
+label: Phone
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_countries: {  }
+  allowed_types: {  }
+  extension_field: false
+field_type: phone_number

@@ -1,0 +1,23 @@
+uuid: 20832443-7b4a-4aee-87c4-fa049b4dc6d6
+langcode: en
+status: true
+dependencies:
+  module:
+    - bdgt_core
+    - file
+id: operator.field_contract
+field_name: field_contract
+entity_type: operator
+type: file
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: public
+module: file
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

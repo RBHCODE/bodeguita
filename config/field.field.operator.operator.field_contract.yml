@@ -1,0 +1,27 @@
+uuid: c0507a92-2ac1-4e07-8bf9-d97a7b09e91b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.operator.field_contract
+  module:
+    - bdgt_core
+    - file
+id: operator.operator.field_contract
+field_name: field_contract
+entity_type: operator
+bundle: operator
+label: Contract
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'operator-contracts-[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'txt pdf doc docx xls xlsx png'
+  max_filesize: ''
+  description_field: true
+field_type: file
