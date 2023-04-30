@@ -135,7 +135,8 @@ class Dock extends RevisionableContentEntityBase implements DockInterface {
       ->setRevisionable(TRUE)
       ->setLabel(t('Status'))
       ->setDefaultValue(TRUE)
-      ->setSetting('on_label', 'Enabled')
+      ->setSetting('on_label', 'Active')
+      ->setSetting('off_label', 'In Maintenance')
       ->setDisplayOptions('form', [
         'type' => 'boolean_checkbox',
         'settings' => [

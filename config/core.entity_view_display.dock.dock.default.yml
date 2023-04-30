@@ -1,0 +1,48 @@
+uuid: 56cc6b0c-7765-41f2-b874-0ef18d1c2416
+langcode: en
+status: true
+dependencies:
+  module:
+    - bdgt_dock
+    - text
+id: dock.dock.default
+targetEntityType: dock
+bundle: dock
+mode: default
+content:
+  description:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  label:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  section:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  status:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  created: true
+  uid: true
