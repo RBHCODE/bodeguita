@@ -1,0 +1,6 @@
+name: 'BDGT Core'
+type: module
+description: 'Provides basic features for BDGT proyect.'
+package: Custom
+core_version_requirement: ^9 || ^10
+

@@ -1,0 +1,5 @@
+operator.add_form:
+  title: 'Add operator'
+  route_name: entity.operator.add_form
+  appears_on:
+    - entity.operator.collection

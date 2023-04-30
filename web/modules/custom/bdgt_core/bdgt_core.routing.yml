@@ -1,0 +1,7 @@
+entity.operator.settings:
+  path: 'admin/structure/operator'
+  defaults:
+    _form: '\Drupal\bdgt_core\Form\OperatorSettingsForm'
+    _title: 'Operator'
+  requirements:
+    _permission: 'administer operator'

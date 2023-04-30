@@ -1,0 +1,85 @@
+<?php
+
+/**
+ * @file
+ * Provides customization and functions for BDGT.
+ */
+
+
+use Drupal\Core\Render\Element;
+use Drupal\bdgt_core\Entity\Operator;
+use Drupal\user\UserInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function bdgt_core_theme() {
+  return [
+    'operator' => [
+      'render element' => 'elements',
+    ],
+  ];
+}
+
+/**
+ * Prepares variables for operator templates.
+ *
+ * Default template: operator.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - elements: An associative array containing the operator information and any
+ *     fields attached to the entity.
+ *   - attributes: HTML attributes for the containing element.
+ */
+function template_preprocess_operator(array &$variables) {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  foreach (Element::children($variables['elements']) as $key) {
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+}
+
+/**
+ * Implements hook_user_cancel().
+ */
+function bdgt_core_user_cancel($edit, UserInterface $account, $method) {
+  switch ($method) {
+    case 'user_cancel_block_unpublish':
+      // Unpublish operators.
+      $storage = \Drupal::entityTypeManager()->getStorage('operator');
+      $operator_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->condition('status', 1)
+        ->execute();
+      foreach ($storage->loadMultiple($operator_ids) as $operator) {
+        $operator->set('status', FALSE);
+        $operator->save();
+      }
+      break;
+
+    case 'user_cancel_reassign':
+      // Anonymize operators.
+      $storage = \Drupal::entityTypeManager()->getStorage('operator');
+      $operator_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->execute();
+      foreach ($storage->loadMultiple($operator_ids) as $operator) {
+        $operator->setOwnerId(0);
+        $operator->save();
+      }
+      break;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_predelete() for user entities.
+ */
+function bdgt_core_user_predelete(UserInterface $account) {
+  // Delete operators.
+  $storage = \Drupal::entityTypeManager()->getStorage('operator');
+  $operator_ids = $storage->getQuery()
+    ->condition('uid', $account->id())
+    ->execute();
+  $operators = $storage->loadMultiple($operator_ids);
+  $storage->delete($operators);
+}

@@ -1,0 +1,11 @@
+administer operator:
+  title: 'Administer operator settings'
+  restrict access: true
+delete operator:
+  title: Delete operator
+create operator:
+  title: Create operator
+view operator:
+  title: View operator
+edit operator:
+  title: Edit operator

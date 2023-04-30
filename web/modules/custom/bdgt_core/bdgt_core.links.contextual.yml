@@ -1,0 +1,10 @@
+entity.operator.edit_form:
+  route_name: entity.operator.edit_form
+  group: operator
+  title: Edit
+
+entity.operator.delete_form:
+  route_name: entity.operator.delete_form
+  group: operator
+  title: Delete
+  weight: 10

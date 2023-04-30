@@ -1,0 +1,10 @@
+entity.operator.settings:
+  title: 'Operator'
+  description: 'Configure an Operator entity type.'
+  route_name:  entity.operator.settings
+  parent: system.admin_structure
+entity.operator.collection:
+  title: 'Operators'
+  description: 'List of operators.'
+  route_name: entity.operator.collection
+  parent: system.admin_content

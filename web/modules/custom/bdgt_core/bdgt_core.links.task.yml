@@ -1,0 +1,22 @@
+entity.operator.settings:
+  title: 'Settings'
+  route_name: entity.operator.settings
+  base_route: entity.operator.settings
+entity.operator.view:
+  title: 'View'
+  route_name: entity.operator.canonical
+  base_route: entity.operator.canonical
+entity.operator.edit_form:
+  title: 'Edit'
+  route_name: entity.operator.edit_form
+  base_route: entity.operator.canonical
+entity.operator.delete_form:
+  title: 'Delete'
+  route_name: entity.operator.delete_form
+  base_route: entity.operator.canonical
+  weight: 10
+entity.operator.collection:
+  title: 'Operators'
+  route_name: entity.operator.collection
+  base_route: system.admin_content
+  weight: 10
