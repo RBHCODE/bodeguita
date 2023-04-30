@@ -80,7 +80,7 @@ class Operator extends ContentEntityBase implements OperatorInterface {
 
     $fields = parent::baseFieldDefinitions($entity_type);
 
-    $fields['Name'] = BaseFieldDefinition::create('string')
+    $fields['label'] = BaseFieldDefinition::create('string')
       ->setTranslatable(TRUE)
       ->setLabel(t('Name'))
       ->setRequired(TRUE)

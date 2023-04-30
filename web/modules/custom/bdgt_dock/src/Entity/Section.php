@@ -26,10 +26,10 @@ use Drupal\user\EntityOwnerTrait;
  *   handlers = {
  *     "list_builder" = "Drupal\bdgt_dock\SectionListBuilder",
  *     "views_data" = "Drupal\views\EntityViewsData",
- *     "access" = "Drupal\bdgt_dock\sectionAccessControlHandler",
+ *     "access" = "Drupal\bdgt_dock\SectionAccessControlHandler",
  *     "form" = {
- *       "add" = "Drupal\bdgt_dock\Form\sectionForm",
- *       "edit" = "Drupal\bdgt_dock\Form\sectionForm",
+ *       "add" = "Drupal\bdgt_dock\Form\SectionForm",
+ *       "edit" = "Drupal\bdgt_dock\Form\SectionForm",
  *       "delete" = "Drupal\Core\Entity\ContentEntityDeleteForm",
  *     },
  *     "route_provider" = {
@@ -92,7 +92,7 @@ class Section extends RevisionableContentEntityBase implements sectionInterface 
     $fields['label'] = BaseFieldDefinition::create('string')
       ->setRevisionable(TRUE)
       ->setTranslatable(TRUE)
-      ->setLabel(t('Label'))
+      ->setLabel(t('Name'))
       ->setRequired(TRUE)
       ->setSetting('max_length', 255)
       ->setDisplayOptions('form', [

@@ -89,10 +89,10 @@ class Boat extends RevisionableContentEntityBase implements BoatInterface {
 
     $fields = parent::baseFieldDefinitions($entity_type);
 
-    $fields['Name'] = BaseFieldDefinition::create('string')
+    $fields['label'] = BaseFieldDefinition::create('string')
       ->setRevisionable(TRUE)
       ->setTranslatable(TRUE)
-      ->setLabel(t('Label'))
+      ->setLabel(t('Name'))
       ->setRequired(TRUE)
       ->setSetting('max_length', 255)
       ->setDisplayOptions('form', [
