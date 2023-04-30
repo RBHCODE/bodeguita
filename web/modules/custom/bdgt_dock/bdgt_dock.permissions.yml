@@ -1,0 +1,23 @@
+administer dock:
+  title: 'Administer dock settings'
+  restrict access: true
+delete dock:
+  title: Delete dock
+create dock:
+  title: Create dock
+view dock:
+  title: View dock
+edit dock:
+  title: Edit dock
+
+administer Section:
+  title: 'Administer Section settings'
+  restrict access: true
+delete Section:
+  title: Delete Section
+create Section:
+  title: Create Section
+view Section:
+  title: View Section
+edit Section:
+  title: Edit Section

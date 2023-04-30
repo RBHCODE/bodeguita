@@ -1,0 +1,11 @@
+dock.add_form:
+  title: 'Add dock'
+  route_name: entity.dock.add_form
+  appears_on:
+    - entity.dock.collection
+
+section.add_form:
+  title: 'Add Section'
+  route_name: entity.section.add_form
+  appears_on:
+    - entity.section.collection

@@ -1,0 +1,21 @@
+entity.dock.edit_form:
+  route_name: entity.dock.edit_form
+  group: dock
+  title: Edit
+
+entity.dock.delete_form:
+  route_name: entity.dock.delete_form
+  group: dock
+  title: Delete
+  weight: 10
+
+entity.section.edit_form:
+  route_name: entity.section.edit_form
+  group: section
+  title: Edit
+
+entity.section.delete_form:
+  route_name: entity.section.delete_form
+  group: section
+  title: Delete
+  weight: 10

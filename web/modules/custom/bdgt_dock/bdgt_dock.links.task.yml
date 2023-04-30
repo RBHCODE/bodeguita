@@ -1,0 +1,45 @@
+entity.dock.settings:
+  title: 'Settings'
+  route_name: entity.dock.settings
+  base_route: entity.dock.settings
+entity.dock.view:
+  title: 'View'
+  route_name: entity.dock.canonical
+  base_route: entity.dock.canonical
+entity.dock.edit_form:
+  title: 'Edit'
+  route_name: entity.dock.edit_form
+  base_route: entity.dock.canonical
+entity.dock.delete_form:
+  title: 'Delete'
+  route_name: entity.dock.delete_form
+  base_route: entity.dock.canonical
+  weight: 10
+entity.dock.collection:
+  title: 'Docks'
+  route_name: entity.dock.collection
+  base_route: system.admin_content
+  weight: 10
+
+entity.section.settings:
+  title: 'Settings'
+  route_name: entity.section.settings
+  base_route: entity.section.settings
+entity.section.view:
+  title: 'View'
+  route_name: entity.section.canonical
+  base_route: entity.section.canonical
+entity.section.edit_form:
+  title: 'Edit'
+  route_name: entity.section.edit_form
+  base_route: entity.section.canonical
+entity.section.delete_form:
+  title: 'Delete'
+  route_name: entity.section.delete_form
+  base_route: entity.section.canonical
+  weight: 10
+entity.section.collection:
+  title: 'Sections'
+  route_name: entity.section.collection
+  base_route: system.admin_content
+  weight: 10

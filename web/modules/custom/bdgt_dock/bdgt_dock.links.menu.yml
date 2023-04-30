@@ -1,0 +1,21 @@
+entity.dock.settings:
+  title: 'Dock'
+  description: 'Configure a Dock entity type.'
+  route_name:  entity.dock.settings
+  parent: system.admin_structure
+entity.dock.collection:
+  title: 'Docks'
+  description: 'List of docks.'
+  route_name: entity.dock.collection
+  parent: system.admin_content
+
+entity.section.settings:
+  title: 'Section'
+  description: 'Configure a Section entity type.'
+  route_name:  entity.section.settings
+  parent: system.admin_structure
+entity.section.collection:
+  title: 'Sections'
+  description: 'List of Sections.'
+  route_name: entity.section.collection
+  parent: system.admin_content

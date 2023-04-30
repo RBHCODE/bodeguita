@@ -1,0 +1,15 @@
+entity.dock.settings:
+  path: 'admin/structure/dock'
+  defaults:
+    _form: '\Drupal\bdgt_dock\Form\DockSettingsForm'
+    _title: 'Dock'
+  requirements:
+    _permission: 'administer dock'
+
+entity.section.settings:
+  path: 'admin/structure/section'
+  defaults:
+    _form: '\Drupal\bdgt_dock\Form\sectionSettingsForm'
+    _title: 'Section'
+  requirements:
+    _permission: 'administer Section'

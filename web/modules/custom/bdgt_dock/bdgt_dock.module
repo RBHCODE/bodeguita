@@ -1,0 +1,151 @@
+<?php
+
+/**
+ * @file
+ * Provides a dock entity type.
+ */
+
+use Drupal\Core\Render\Element;
+use Drupal\bdgt_dock\Entity\Dock;
+use Drupal\user\UserInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function bdgt_dock_theme() {
+  return [
+    'dock' => [
+      'render element' => 'elements',
+    ],
+    'section' => [
+      'render element' => 'elements',
+    ],
+  ];
+}
+
+/**
+ * Prepares variables for dock templates.
+ *
+ * Default template: dock.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - elements: An associative array containing the dock information and any
+ *     fields attached to the entity.
+ *   - attributes: HTML attributes for the containing element.
+ */
+function template_preprocess_dock(array &$variables) {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  foreach (Element::children($variables['elements']) as $key) {
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+}
+
+/**
+ * Prepares variables for Section templates.
+ *
+ * Default template: section.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - elements: An associative array containing the Section information and any
+ *     fields attached to the entity.
+ *   - attributes: HTML attributes for the containing element.
+ */
+function template_preprocess_section(array &$variables) {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  foreach (Element::children($variables['elements']) as $key) {
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+}
+
+/**
+ * Implements hook_user_cancel().
+ */
+function bdgt_dock_user_cancel($edit, UserInterface $account, $method) {
+  switch ($method) {
+    case 'user_cancel_block_unpublish':
+      // Unpublish docks.
+      $storage = \Drupal::entityTypeManager()->getStorage('dock');
+      $dock_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->condition('status', 1)
+        ->execute();
+      foreach ($storage->loadMultiple($dock_ids) as $dock) {
+        $dock->set('status', FALSE);
+        $dock->save();
+      }
+      // Unpublish Sections.
+      $storage = \Drupal::entityTypeManager()->getStorage('section');
+      $section_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->condition('status', 1)
+        ->execute();
+      foreach ($storage->loadMultiple($section_ids) as $section) {
+        $section->set('status', FALSE);
+        $section->save();
+      }
+      break;
+
+    case 'user_cancel_reassign':
+      // Anonymize docks.
+      $storage = \Drupal::entityTypeManager()->getStorage('dock');
+      $dock_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->execute();
+      foreach ($storage->loadMultiple($dock_ids) as $dock) {
+        $dock->setOwnerId(0);
+        $dock->save();
+      }
+      // Anonymize Sections.
+      $storage = \Drupal::entityTypeManager()->getStorage('section');
+      $section_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->execute();
+      foreach ($storage->loadMultiple($section_ids) as $section) {
+        $section->setOwnerId(0);
+        $section->save();
+      }
+      break;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_predelete() for user entities.
+ */
+function bdgt_dock_user_predelete(UserInterface $account) {
+  // Delete docks.
+  $storage = \Drupal::entityTypeManager()->getStorage('dock');
+  $dock_ids = $storage->getQuery()
+    ->condition('uid', $account->id())
+    ->execute();
+  $docks = $storage->loadMultiple($dock_ids);
+  $storage->delete($docks);
+  // Delete old revisions.
+  $dock_ids = $storage->getQuery()
+    ->allRevisions()
+    ->condition('uid', $account->id())
+    ->execute();
+  foreach (array_keys($dock_ids) as $revision_id) {
+    $storage->deleteRevision($revision_id);
+  }
+  // Delete Sections.
+  $storage = \Drupal::entityTypeManager()->getStorage('section');
+  $section_ids = $storage->getQuery()
+    ->condition('uid', $account->id())
+    ->execute();
+  $sections = $storage->loadMultiple($section_ids);
+  $storage->delete($sections);
+  // Delete old revisions.
+  $section_ids = $storage->getQuery()
+    ->allRevisions()
+    ->condition('uid', $account->id())
+    ->execute();
+  foreach (array_keys($section_ids) as $revision_id) {
+    $storage->deleteRevision($revision_id);
+  }
+}
+
+
+
+
