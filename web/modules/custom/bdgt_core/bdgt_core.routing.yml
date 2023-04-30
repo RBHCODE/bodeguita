@@ -10,6 +10,6 @@ entity.boat.settings:
   path: 'admin/structure/boat'
   defaults:
     _form: '\Drupal\bdgt_core\Form\BoatSettingsForm'
-    _title: 'boat'
+    _title: 'Boat'
   requirements:
     _permission: 'administer boat'

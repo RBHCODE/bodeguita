@@ -1,0 +1,6 @@
+name: 'BDGT Dock'
+type: module
+description: 'Provides basic features for docks.'
+package: Custom
+core_version_requirement: ^9 || ^10
+

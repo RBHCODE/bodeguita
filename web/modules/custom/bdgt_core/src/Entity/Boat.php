@@ -16,9 +16,9 @@ use Drupal\user\EntityOwnerTrait;
  * @ContentEntityType(
  *   id = "boat",
  *   label = @Translation("Boat"),
- *   label_collection = @Translation("boats"),
- *   label_singular = @Translation("boat"),
- *   label_plural = @Translation("boats"),
+ *   label_collection = @Translation("Boats"),
+ *   label_singular = @Translation("Boat"),
+ *   label_plural = @Translation("Boats"),
  *   label_count = @PluralTranslation(
  *     singular = "@count boats",
  *     plural = "@count boats",

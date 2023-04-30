@@ -10,12 +10,12 @@ entity.operator.collection:
   parent: system.admin_content
 
 entity.boat.settings:
-  title: 'boat'
+  title: 'Boat'
   description: 'Configure a boat entity type.'
   route_name:  entity.boat.settings
   parent: system.admin_structure
 entity.boat.collection:
-  title: 'boats'
+  title: 'Boats'
   description: 'List of boats.'
   route_name: entity.boat.collection
   parent: system.admin_content

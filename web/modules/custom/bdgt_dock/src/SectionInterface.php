@@ -9,6 +9,6 @@ use Drupal\user\EntityOwnerInterface;
 /**
  * Provides an interface defining a Section entity type.
  */
-interface sectionInterface extends ContentEntityInterface, EntityOwnerInterface, EntityChangedInterface {
+interface SectionInterface extends ContentEntityInterface, EntityOwnerInterface, EntityChangedInterface {
 
 }

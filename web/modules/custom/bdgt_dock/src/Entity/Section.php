@@ -7,7 +7,7 @@ use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Entity\RevisionableContentEntityBase;
 use Drupal\Core\Field\BaseFieldDefinition;
-use Drupal\bdgt_dock\sectionInterface;
+use Drupal\bdgt_dock\SectionInterface;
 use Drupal\user\EntityOwnerTrait;
 
 /**

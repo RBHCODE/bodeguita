@@ -8,7 +8,7 @@ use Drupal\Core\Form\FormStateInterface;
 /**
  * Configuration form for a Section entity type.
  */
-class sectionSettingsForm extends FormBase {
+class SectionSettingsForm extends FormBase {
 
   /**
    * {@inheritdoc}

@@ -8,7 +8,7 @@ use Drupal\Core\Form\FormStateInterface;
 /**
  * Form controller for the Section entity edit forms.
  */
-class sectionForm extends ContentEntityForm {
+class SectionForm extends ContentEntityForm {
 
   /**
    * {@inheritdoc}

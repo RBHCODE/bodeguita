@@ -12,7 +12,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 /**
  * Provides a list controller for the Section entity type.
  */
-class sectionListBuilder extends EntityListBuilder {
+class SectionListBuilder extends EntityListBuilder {
 
   /**
    * The date formatter service.

@@ -10,7 +10,7 @@ use Drupal\Core\Session\AccountInterface;
 /**
  * Defines the access control handler for the Section entity type.
  */
-class sectionAccessControlHandler extends EntityAccessControlHandler {
+class SectionAccessControlHandler extends EntityAccessControlHandler {
 
   /**
    * {@inheritdoc}
