@@ -1,0 +1,7 @@
+entity.sail.settings:
+  path: 'admin/structure/sail'
+  defaults:
+    _form: '\Drupal\bdgt_sail\Form\SailSettingsForm'
+    _title: 'Sail'
+  requirements:
+    _permission: 'administer sail'

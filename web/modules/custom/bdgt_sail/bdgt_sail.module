@@ -1,0 +1,92 @@
+<?php
+
+/**
+ * @file
+ * Provides a sail entity type.
+ */
+
+use Drupal\Core\Render\Element;
+use Drupal\bdgt_sail\Entity\Sail;
+use Drupal\user\UserInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function bdgt_sail_theme() {
+  return [
+    'sail' => [
+      'render element' => 'elements',
+    ],
+  ];
+}
+
+/**
+ * Prepares variables for sail templates.
+ *
+ * Default template: sail.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - elements: An associative array containing the sail information and any
+ *     fields attached to the entity.
+ *   - attributes: HTML attributes for the containing element.
+ */
+function template_preprocess_sail(array &$variables) {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  foreach (Element::children($variables['elements']) as $key) {
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+}
+
+/**
+ * Implements hook_user_cancel().
+ */
+function bdgt_sail_user_cancel($edit, UserInterface $account, $method) {
+  switch ($method) {
+    case 'user_cancel_block_unpublish':
+      // Unpublish sails.
+      $storage = \Drupal::entityTypeManager()->getStorage('sail');
+      $sail_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->condition('status', 1)
+        ->execute();
+      foreach ($storage->loadMultiple($sail_ids) as $sail) {
+        $sail->set('status', FALSE);
+        $sail->save();
+      }
+      break;
+
+    case 'user_cancel_reassign':
+      // Anonymize sails.
+      $storage = \Drupal::entityTypeManager()->getStorage('sail');
+      $sail_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->execute();
+      foreach ($storage->loadMultiple($sail_ids) as $sail) {
+        $sail->setOwnerId(0);
+        $sail->save();
+      }
+      break;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_predelete() for user entities.
+ */
+function bdgt_sail_user_predelete(UserInterface $account) {
+  // Delete sails.
+  $storage = \Drupal::entityTypeManager()->getStorage('sail');
+  $sail_ids = $storage->getQuery()
+    ->condition('uid', $account->id())
+    ->execute();
+  $sails = $storage->loadMultiple($sail_ids);
+  $storage->delete($sails);
+  // Delete old revisions.
+  $sail_ids = $storage->getQuery()
+    ->allRevisions()
+    ->condition('uid', $account->id())
+    ->execute();
+  foreach (array_keys($sail_ids) as $revision_id) {
+    $storage->deleteRevision($revision_id);
+  }
+}

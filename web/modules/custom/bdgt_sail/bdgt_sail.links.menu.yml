@@ -1,0 +1,10 @@
+entity.sail.settings:
+  title: 'Sail'
+  description: 'Configure a Sail entity type.'
+  route_name:  entity.sail.settings
+  parent: system.admin_structure
+entity.sail.collection:
+  title: 'Sails'
+  description: 'List of sails.'
+  route_name: entity.sail.collection
+  parent: system.admin_content

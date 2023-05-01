@@ -1,0 +1,22 @@
+entity.sail.settings:
+  title: 'Settings'
+  route_name: entity.sail.settings
+  base_route: entity.sail.settings
+entity.sail.view:
+  title: 'View'
+  route_name: entity.sail.canonical
+  base_route: entity.sail.canonical
+entity.sail.edit_form:
+  title: 'Edit'
+  route_name: entity.sail.edit_form
+  base_route: entity.sail.canonical
+entity.sail.delete_form:
+  title: 'Delete'
+  route_name: entity.sail.delete_form
+  base_route: entity.sail.canonical
+  weight: 10
+entity.sail.collection:
+  title: 'Sails'
+  route_name: entity.sail.collection
+  base_route: system.admin_content
+  weight: 10

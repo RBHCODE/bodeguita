@@ -1,0 +1,5 @@
+sail.add_form:
+  title: 'Add sail'
+  route_name: entity.sail.add_form
+  appears_on:
+    - entity.sail.collection

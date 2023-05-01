@@ -1,0 +1,6 @@
+name: 'BDGT Sail'
+type: module
+description: 'Provides the Sail entity.'
+package: Custom
+core_version_requirement: ^9 || ^10
+

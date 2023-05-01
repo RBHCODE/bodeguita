@@ -1,0 +1,11 @@
+administer sail:
+  title: 'Administer sail settings'
+  restrict access: true
+delete sail:
+  title: Delete sail
+create sail:
+  title: Create sail
+view sail:
+  title: View sail
+edit sail:
+  title: Edit sail

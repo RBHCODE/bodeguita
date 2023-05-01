@@ -1,11 +1,13 @@
 <?php
 
 /**
- * Install new case entity.
+ * Install new entity.
  */
 function bdgt_core_update_9001() {
   $entity_type_ids = [
-    'island'
+    'boad',
+    'island',
+    'operator',
   ];
   foreach ($entity_type_ids as $entity_type_id) {
     \Drupal::entityTypeManager()->clearCachedDefinitions();
