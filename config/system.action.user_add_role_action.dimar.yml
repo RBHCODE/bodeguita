@@ -1,0 +1,14 @@
+uuid: 0dcc80fb-14fd-4446-9711-c1bac00871d6
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.dimar
+  module:
+    - user
+id: user_add_role_action.dimar
+label: 'Add the Dimar role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: dimar

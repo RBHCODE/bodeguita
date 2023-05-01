@@ -1,0 +1,14 @@
+uuid: 492fe4ac-b1aa-451c-aaa2-5471319de180
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.dock_supervisor
+  module:
+    - user
+id: user_add_role_action.dock_supervisor
+label: 'Add the Dock Supervisor role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: dock_supervisor

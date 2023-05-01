@@ -1,0 +1,14 @@
+uuid: 457d3f32-787d-41df-8cfe-e9f325d96d59
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.dimar
+  module:
+    - user
+id: user_remove_role_action.dimar
+label: 'Remove the Dimar role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: dimar

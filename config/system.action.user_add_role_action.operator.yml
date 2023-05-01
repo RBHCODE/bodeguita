@@ -1,0 +1,14 @@
+uuid: 5eb53db3-48f9-4c91-9287-307af47d0e2c
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.operator
+  module:
+    - user
+id: user_add_role_action.operator
+label: 'Add the Operator role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: operator

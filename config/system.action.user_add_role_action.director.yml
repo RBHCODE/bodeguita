@@ -1,0 +1,14 @@
+uuid: 76233ea7-01ef-4fee-b1ef-08e0b8ada775
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.director
+  module:
+    - user
+id: user_add_role_action.director
+label: 'Add the Director role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: director

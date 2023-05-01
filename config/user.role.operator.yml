@@ -1,0 +1,9 @@
+uuid: ed9c9dc7-e4b3-43a3-9586-ac8366c63c3d
+langcode: en
+status: true
+dependencies: {  }
+id: operator
+label: Operator
+weight: -5
+is_admin: null
+permissions: {  }

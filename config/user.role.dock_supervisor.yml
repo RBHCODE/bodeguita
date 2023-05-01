@@ -1,0 +1,9 @@
+uuid: 80a5a355-6b41-42aa-baa2-de5ca6ab926d
+langcode: en
+status: true
+dependencies: {  }
+id: dock_supervisor
+label: 'Dock Supervisor'
+weight: -4
+is_admin: null
+permissions: {  }

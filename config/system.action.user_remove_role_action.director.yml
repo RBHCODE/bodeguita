@@ -1,0 +1,14 @@
+uuid: b0ab999c-0006-474f-9867-75d4213df58e
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.director
+  module:
+    - user
+id: user_remove_role_action.director
+label: 'Remove the Director role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: director

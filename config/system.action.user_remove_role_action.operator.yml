@@ -1,0 +1,14 @@
+uuid: 32b83e37-9cb0-44c6-8f56-a914f6fb4f41
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.operator
+  module:
+    - user
+id: user_remove_role_action.operator
+label: 'Remove the Operator role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: operator
