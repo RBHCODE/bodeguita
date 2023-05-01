@@ -1,0 +1,108 @@
+uuid: 846b609a-6f4f-4c17-b965-62d4f2558d0c
+langcode: en
+status: true
+dependencies:
+  module:
+    - bdgt_sail
+    - content_moderation
+id: sail_workflow
+label: 'Sail Workflow'
+type: content_moderation
+type_settings:
+  states:
+    approved:
+      label: Approved
+      weight: 2
+      published: false
+      default_revision: false
+    approved_by_dimar:
+      label: 'Approved by DIMAR'
+      weight: 6
+      published: false
+      default_revision: false
+    canceled:
+      label: Canceled
+      weight: 5
+      published: false
+      default_revision: false
+    delayed:
+      label: Delayed
+      weight: 4
+      published: false
+      default_revision: false
+    departured:
+      label: Departured
+      weight: 7
+      published: false
+      default_revision: false
+    draft:
+      label: Draft
+      weight: 0
+      published: false
+      default_revision: false
+    in_dock:
+      label: 'In Dock'
+      weight: 3
+      published: false
+      default_revision: false
+    published:
+      label: Proposed
+      weight: 1
+      published: true
+      default_revision: true
+  transitions:
+    approve:
+      label: Approve
+      from:
+        - published
+      to: approved
+      weight: 2
+    approve_by_dimar:
+      label: 'Approve by DIMAR'
+      from:
+        - in_dock
+      to: approved_by_dimar
+      weight: 6
+    cancel:
+      label: Cancel
+      from:
+        - approved
+      to: canceled
+      weight: 5
+    create_new_draft:
+      label: 'Create New Draft'
+      from:
+        - draft
+        - published
+      to: draft
+      weight: 0
+    delayed:
+      label: Delay
+      from:
+        - approved
+      to: delayed
+      weight: 4
+    departure:
+      label: Departure
+      from:
+        - approved_by_dimar
+      to: departured
+      weight: 7
+    in_dock:
+      label: 'In dock'
+      from:
+        - approved
+        - delayed
+      to: in_dock
+      weight: 3
+    publish:
+      label: Propose
+      from:
+        - draft
+        - published
+      to: published
+      weight: 1
+  entity_types:
+    sail:
+      - sail
+  default_moderation_state: draft
