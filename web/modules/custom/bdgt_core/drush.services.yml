@@ -1,0 +1,5 @@
+services:
+  bdgt_core.commands:
+    class: Drupal\bdgt_core\Commands\PendingCommand
+    tags:
+      - { name: drush.command }

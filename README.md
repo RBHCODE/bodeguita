@@ -16,16 +16,21 @@
 - Copy ddev.config.local.yml.example to .dev/config.local.yaml and add the machine token.
 - Run `ddev start` to start the project.
 - Run `ddev composer install` to install the dependencies.
-- Run 'ddev auth sss' to authenticate with Pantheon.
+- Run `ddev auth ssh` to authenticate with Pantheon.
 - Download the db from the Pantheon site and import it to the local environment.`ddev pull pantheon`
-- Run `ddev drush updb` to update the database.
-- Run `ddev drush cim` to import the configuration.
-- Run `ddev drush cr` to clear the cache.
+- Run `ddev drush bdgt:pending` to update the database.
 - Run `ddev drush uli` to get the login link. 
 
 ## Develop tools
 - [Drush](https://www.drush.org/en/master/) Cheat Sheet. [Drush Cheat Sheet](https://drushcommands.com/drush-9x/)
 - [Xdebug](https://xdebug.org/) to enable it run `ddev xdebug on` and for disable run `ddev xdebug off` 
+
+## helpful Drush Commands
+
+- Run `ddev drush updb` to update the database.
+- Run `ddev drush cim` to import the configuration.
+- Run `ddev drush cex` to export the configuration.
+- Run `ddev drush cr` to clear the cache.
 
 # Composer-enabled Drupal template
 
