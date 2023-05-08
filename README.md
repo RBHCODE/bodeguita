@@ -13,11 +13,13 @@
 
 ## Installation
 - Clone the repository locally. [Clone with GIT](https://dashboard.pantheon.io/sites/6506d7af-d4ab-47b9-9132-0e4dd1bdcc31#dev/code)
-- Copy config.local.yaml.example to config.local.yaml and add the machine token.
+- Copy ddev.config.local.yml.example to .dev/config.local.yaml and add the machine token.
 - Run `ddev start` to start the project.
 - Run `ddev composer install` to install the dependencies.
 - Run 'ddev auth sss' to authenticate with Pantheon.
 - Download the db from the Pantheon site and import it to the local environment.`ddev pull pantheon`
+- Run `ddev drush updb` to update the database.
+- Run `ddev drush cim` to import the configuration.
 - Run `ddev drush cr` to clear the cache.
 - Run `ddev drush uli` to get the login link. 
 
