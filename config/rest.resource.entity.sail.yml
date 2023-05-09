@@ -1,0 +1,20 @@
+uuid: ac8fba58-d681-4111-8a99-8ab215f493b8
+langcode: en
+status: true
+dependencies:
+  module:
+    - basic_auth
+    - bdgt_sail
+    - serialization
+id: entity.sail
+plugin_id: 'entity:sail'
+granularity: resource
+configuration:
+  methods:
+    - GET
+    - POST
+    - PATCH
+  formats:
+    - json
+  authentication:
+    - basic_auth

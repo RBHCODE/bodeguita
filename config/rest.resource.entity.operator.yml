@@ -1,0 +1,20 @@
+uuid: 69cb38a9-34e2-4339-9f8b-8baaa0b7b80b
+langcode: en
+status: true
+dependencies:
+  module:
+    - basic_auth
+    - bdgt_core
+    - serialization
+_core:
+  default_config_hash: BSLxBUADklUl3TP9h3TBS2jZM74sBbXeHwugmsOpsEI
+id: entity.operator
+plugin_id: 'entity:operator'
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - basic_auth

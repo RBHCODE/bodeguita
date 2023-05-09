@@ -1,0 +1,20 @@
+uuid: 161dffea-3133-409e-8b42-6dd0c272e17b
+langcode: en
+status: true
+dependencies:
+  module:
+    - basic_auth
+    - bdgt_core
+    - serialization
+_core:
+  default_config_hash: jg5FWypD-SOSsIa6nr2qv31Zpdwl7mQhHFO9VYZQ6PM
+id: entity.boat
+plugin_id: 'entity:boat'
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - basic_auth

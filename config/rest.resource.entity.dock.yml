@@ -1,0 +1,20 @@
+uuid: d538f6a8-70b8-442c-89f5-d84000136a2c
+langcode: en
+status: true
+dependencies:
+  module:
+    - basic_auth
+    - bdgt_dock
+    - serialization
+_core:
+  default_config_hash: SbIwZE48xMnXJiE1EzPf6z_DhxYYyHzyrH7GLCjSyXI
+id: entity.dock
+plugin_id: 'entity:dock'
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - basic_auth

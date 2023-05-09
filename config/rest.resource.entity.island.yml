@@ -1,0 +1,20 @@
+uuid: bd57297d-5eb8-418c-9a0c-8c8e6600a116
+langcode: en
+status: true
+dependencies:
+  module:
+    - basic_auth
+    - bdgt_core
+    - serialization
+_core:
+  default_config_hash: rng6yEZzKpNahwrGaV5r-UKZltg5gZDfTjJC82mFqwg
+id: entity.island
+plugin_id: 'entity:island'
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - basic_auth
