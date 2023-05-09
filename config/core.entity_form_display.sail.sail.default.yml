@@ -2,9 +2,11 @@ uuid: 045c8f50-c807-4c25-9be4-e19d57a461a3
 langcode: en
 status: true
 dependencies:
+  config:
+    - workflows.workflow.sail_workflow
   module:
     - bdgt_sail
-    - datetime
+    - content_moderation
     - text
 id: sail.sail.default
 targetEntityType: sail
@@ -58,6 +60,12 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 100
+    region: content
+    settings: {  }
     third_party_settings: {  }
   operator:
     type: entity_reference_autocomplete

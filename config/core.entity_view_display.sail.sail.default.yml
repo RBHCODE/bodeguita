@@ -4,7 +4,6 @@ status: true
 dependencies:
   module:
     - bdgt_sail
-    - datetime
     - text
 id: sail.sail.default
 targetEntityType: sail
@@ -27,6 +26,11 @@ content:
       link: true
     third_party_settings: {  }
     weight: 2
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
     region: content
   departure_time:
     type: datetime_default

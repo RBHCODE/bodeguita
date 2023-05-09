@@ -123,7 +123,7 @@ class Sail extends RevisionableContentEntityBase implements SailInterface {
       ->setRevisionable(TRUE)
       ->setRequired(TRUE)
       ->setDescription(new TranslatableMarkup('The departure time.'))
-      ->setSetting('datetime_type', DateTimeItem::DATETIME_TYPE_DATE)
+      ->setSetting('datetime_type', DateTimeItem::DATETIME_TYPE_DATETIME)
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
 
@@ -131,7 +131,7 @@ class Sail extends RevisionableContentEntityBase implements SailInterface {
       ->setLabel(new TranslatableMarkup('Arrival time'))
       ->setRevisionable(TRUE)
       ->setDescription(new TranslatableMarkup('The arrival time.'))
-      ->setSetting('datetime_type', DateTimeItem::DATETIME_TYPE_DATE)
+      ->setSetting('datetime_type', DateTimeItem::DATETIME_TYPE_DATETIME)
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
 
