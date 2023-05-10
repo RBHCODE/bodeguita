@@ -32,6 +32,11 @@
 - Run `ddev drush cex` to export the configuration.
 - Run `ddev drush cr` to clear the cache.
 
+
+## Other Documents
+
+1. End Points [End Points](documentation/end-points.md)
+
 # Composer-enabled Drupal template
 
 This is Pantheon's recommended starting point for forking new [Drupal](https://www.drupal.org/) upstreams
