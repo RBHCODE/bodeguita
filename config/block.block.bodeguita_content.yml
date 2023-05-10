@@ -1,0 +1,22 @@
+uuid: b0dc82e1-6c36-4bff-9230-8fc72644661c
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bodeguita
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: bodeguita_content
+theme: bodeguita
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

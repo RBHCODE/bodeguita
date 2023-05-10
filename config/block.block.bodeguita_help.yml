@@ -1,0 +1,22 @@
+uuid: 7a0edd4e-bb6b-4998-8f13-1b3cb7b9de6d
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - bodeguita
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: bodeguita_help
+theme: bodeguita
+region: top_header
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

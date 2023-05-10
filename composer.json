@@ -22,7 +22,8 @@
         "cweagans/composer-patches": "^1.7",
         "drush/drush": "^11 || ^12",
         "drupal/phone_number": "^2.0@alpha",
-        "drupal/restui": "^1.21"
+        "drupal/restui": "^1.21",
+        "drupal/bootstrap_barrio": "^5.5"
     },
     "require-dev": {
         "drupal/core-dev": "^9.2"
