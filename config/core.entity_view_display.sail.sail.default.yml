@@ -4,6 +4,7 @@ status: true
 dependencies:
   module:
     - bdgt_sail
+    - datetime
     - text
 id: sail.sail.default
 targetEntityType: sail
@@ -17,7 +18,7 @@ content:
       timezone_override: ''
       format_type: medium
     third_party_settings: {  }
-    weight: 6
+    weight: 8
     region: content
   boat:
     type: entity_reference_label
@@ -25,12 +26,12 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   content_moderation_control:
     settings: {  }
     third_party_settings: {  }
-    weight: -20
+    weight: 0
     region: content
   departure_time:
     type: datetime_default
@@ -39,14 +40,14 @@ content:
       timezone_override: ''
       format_type: medium
     third_party_settings: {  }
-    weight: 5
+    weight: 6
     region: content
   description:
     type: text_default
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 7
+    weight: 9
     region: content
   dock:
     type: entity_reference_label
@@ -54,7 +55,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   label:
     type: string
@@ -62,7 +63,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
   operator:
     type: entity_reference_label
@@ -70,7 +71,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   route:
     type: entity_reference_label
@@ -78,18 +79,18 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
-  status:
-    type: boolean
+  wait_time:
+    type: number_integer
     label: above
     settings:
-      format: enabled-disabled
-      format_custom_false: ''
-      format_custom_true: ''
+      thousand_separator: ''
+      prefix_suffix: true
     third_party_settings: {  }
-    weight: 8
+    weight: 7
     region: content
 hidden:
   created: true
+  status: true
   uid: true

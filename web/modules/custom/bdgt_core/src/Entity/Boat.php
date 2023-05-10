@@ -134,10 +134,7 @@ class Boat extends RevisionableContentEntityBase implements BoatInterface {
     $fields['size'] = BaseFieldDefinition::create('integer')
       ->setRevisionable(TRUE)
       ->setLabel(t('Size'))
-      ->setDescription(t('How many moorage takes'))
-      ->setSettings([
-        'text_processing' => 0,
-      ])
+      ->setDescription(t('How many docks takes.'))
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
 

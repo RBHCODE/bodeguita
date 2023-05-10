@@ -2,8 +2,6 @@ uuid: 10fd9957-0329-40e5-9ab0-1da3a22143bd
 langcode: en
 status: true
 dependencies:
-  config:
-    - field.field.section.section.field_size
   module:
     - bdgt_dock
     - text
@@ -17,16 +15,7 @@ content:
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 2
-    region: content
-  field_size:
-    type: number_integer
-    label: above
-    settings:
-      thousand_separator: ''
-      prefix_suffix: true
-    third_party_settings: {  }
-    weight: 1
+    weight: 3
     region: content
   label:
     type: string
@@ -36,16 +25,25 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
-  status:
-    type: boolean
+  size:
+    type: number_integer
     label: above
     settings:
-      format: enabled-disabled
-      format_custom_false: ''
-      format_custom_true: ''
+      thousand_separator: ''
+      prefix_suffix: true
     third_party_settings: {  }
-    weight: 3
+    weight: 1
+    region: content
+  wait_time:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 2
     region: content
 hidden:
   created: true
+  status: true
   uid: true

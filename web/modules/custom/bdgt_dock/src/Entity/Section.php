@@ -86,7 +86,6 @@ class Section extends RevisionableContentEntityBase implements sectionInterface 
    * {@inheritdoc}
    */
   public static function baseFieldDefinitions(EntityTypeInterface $entity_type) {
-
     $fields = parent::baseFieldDefinitions($entity_type);
 
     $fields['label'] = BaseFieldDefinition::create('string')
@@ -105,6 +104,23 @@ class Section extends RevisionableContentEntityBase implements sectionInterface 
         'type' => 'string',
         'weight' => -5,
       ])
+      ->setDisplayConfigurable('view', TRUE);
+
+    $fields['size'] = BaseFieldDefinition::create('integer')
+      ->setRevisionable(TRUE)
+      ->setLabel(t('Size'))
+      ->setDescription(t('How many docks have.'))
+      ->setDisplayConfigurable('form', TRUE)
+      ->setDisplayConfigurable('view', TRUE);
+
+    $fields['wait_time'] = BaseFieldDefinition::create('integer')
+      ->setRevisionable(TRUE)
+      ->setLabel(t('Wait Time'))
+      ->setDescription(t('Wait time window.'))
+      ->setSettings([
+        'suffix' => 'mins',
+      ])
+      ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
 
     $fields['status'] = BaseFieldDefinition::create('boolean')

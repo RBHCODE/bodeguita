@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\Core\Field\BaseFieldDefinition;
+
 /**
  * Install new entity.
  */
@@ -15,4 +17,34 @@ function bdgt_dock_update_9001() {
   }
 
 }
+
+/**
+ * Add new fields to the 'Section' custom entity.
+ */
+function bdgt_dock_update_9005() {
+  $entity_definition_update_manager = \Drupal::entityDefinitionUpdateManager();
+
+    $size_field_definition = BaseFieldDefinition::create('integer')
+      ->setRevisionable(TRUE)
+      ->setLabel(t('Size'))
+      ->setDescription(t('How many docks have.'))
+      ->setDisplayConfigurable('form', TRUE)
+      ->setDisplayConfigurable('view', TRUE);
+
+    $entity_definition_update_manager->installFieldStorageDefinition('size', 'section', 'bdgt_dock', $size_field_definition);
+
+    $wait_time_field_definition = BaseFieldDefinition::create('integer')
+      ->setRevisionable(TRUE)
+      ->setLabel(t('Wait Time'))
+      ->setDescription(t('Wait time window.'))
+      ->setSettings([
+        'suffix' => 'mins',
+      ])
+      ->setDisplayConfigurable('form', TRUE)
+      ->setDisplayConfigurable('view', TRUE);
+
+    $entity_definition_update_manager->installFieldStorageDefinition('wait_time', 'section', 'bdgt_dock', $wait_time_field_definition);
+
+}
+
 

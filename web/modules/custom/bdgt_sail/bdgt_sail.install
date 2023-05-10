@@ -1,9 +1,11 @@
 <?php
 
+use Drupal\Core\Field\BaseFieldDefinition;
+
 /**
  * Install new entity.
  */
-function bdgt_sail_update_9006() {
+function bdgt_sail_update_9008() {
   $entity_type_ids = [
     'sail',
   ];
@@ -15,3 +17,22 @@ function bdgt_sail_update_9006() {
 
 }
 
+/**
+ * Add new fields to the 'Sail' custom entity.
+ */
+function bdgt_sail_update_9009() {
+  $entity_definition_update_manager = \Drupal::entityDefinitionUpdateManager();
+
+  $wait_time_field_definition = BaseFieldDefinition::create('integer')
+    ->setRevisionable(TRUE)
+    ->setLabel(t('Wait Time'))
+    ->setDescription(t('Wait time window.'))
+    ->setSettings([
+      'suffix' => 'mins',
+    ])
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE);
+
+  $entity_definition_update_manager->installFieldStorageDefinition('wait_time', 'sail', 'bdgt_sail', $wait_time_field_definition);
+
+}
