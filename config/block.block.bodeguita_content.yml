@@ -1,4 +1,4 @@
-uuid: b0dc82e1-6c36-4bff-9230-8fc72644661c
+uuid: 5e476f56-77c7-47b3-b8b5-5486ba0bf77e
 langcode: en
 status: true
 dependencies:
@@ -7,7 +7,7 @@ dependencies:
   theme:
     - bodeguita
 _core:
-  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+  default_config_hash: a0Yyx1GeyKarZ4T_yXQBR_ZFKnXiFLtxAb6gWLd8nr0
 id: bodeguita_content
 theme: bodeguita
 region: content

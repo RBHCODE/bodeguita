@@ -1,4 +1,4 @@
-uuid: 0e9c1498-50b3-4e37-b194-e91c3f1bcbaa
+uuid: d8939f31-d75a-45a3-b6a1-0b7969bf482c
 langcode: en
 status: true
 dependencies:
@@ -7,11 +7,11 @@ dependencies:
   theme:
     - bodeguita
 _core:
-  default_config_hash: BZ5tpW7H8X4PVGRm3MImTIHd2tN0eF7zOtp4SpRYUA0
+  default_config_hash: '-Ac3ISpIT0PQ-whzD7_dw0SdKi6dAbRFNWdSjOiVDqg'
 id: bodeguita_messages
 theme: bodeguita
 region: highlighted
-weight: -5
+weight: 0
 provider: null
 plugin: system_messages_block
 settings:

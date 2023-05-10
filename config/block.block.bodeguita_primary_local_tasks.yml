@@ -1,15 +1,15 @@
-uuid: 30cb1849-72ef-4bed-bbdf-2dcb1b3324fc
+uuid: ad412ada-df53-40df-9878-883c35d2ab12
 langcode: en
 status: true
 dependencies:
   theme:
     - bodeguita
 _core:
-  default_config_hash: nGE3EoPQQaQCuqTUtZgw0-KIzmrqdKDzdNQf2JyPUt4
+  default_config_hash: ACjBZI5shAMiiUpsz-inLYVXDqNNXRnSzAWV3kV_8Hw
 id: bodeguita_primary_local_tasks
 theme: bodeguita
-region: highlighted
-weight: -4
+region: header
+weight: 0
 provider: null
 plugin: local_tasks_block
 settings:
