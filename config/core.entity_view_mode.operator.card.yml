@@ -1,0 +1,10 @@
+uuid: 01c67a60-4f1b-4127-b9f2-4c44d802e339
+langcode: en
+status: true
+dependencies:
+  module:
+    - bdgt_core
+id: operator.card
+label: Card
+targetEntityType: operator
+cache: true
