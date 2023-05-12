@@ -154,7 +154,7 @@ display:
       style:
         type: grid
         options:
-          uses_fields: false
+          grouping: {  }
           columns: 4
           automatic_width: true
           alignment: horizontal
