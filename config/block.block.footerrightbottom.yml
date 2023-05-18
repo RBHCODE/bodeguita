@@ -1,0 +1,25 @@
+uuid: 4af995f9-6d73-4d2d-9c9f-2f93586c5883
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:3297213b-a1d1-49ed-ae69-d0548ae23d88'
+  module:
+    - block_content
+  theme:
+    - bodeguita
+id: footerrightbottom
+theme: bodeguita
+region: footer_first
+weight: -2
+provider: null
+plugin: 'block_content:3297213b-a1d1-49ed-ae69-d0548ae23d88'
+settings:
+  id: 'block_content:3297213b-a1d1-49ed-ae69-d0548ae23d88'
+  label: 'Footer right bottom'
+  label_display: visible
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

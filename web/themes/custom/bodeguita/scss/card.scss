@@ -1,0 +1,22 @@
+.node--type-product {
+  .field--name-field-operator {
+    margin: 0 auto !important;
+  }
+  .field--name-field-product-image {
+    display: table;
+    margin: 0 auto !important;
+    .field__item {
+      background-color: transparent;
+      display: table-cell;
+      vertical-align: middle;
+      img {
+        display: block !important;
+        vertical-align: middle !important;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: cover;
+        height: 150px;
+      }
+    }
+  }
+}

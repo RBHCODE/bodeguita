@@ -1,0 +1,25 @@
+uuid: 9a811cd2-2f59-4999-a64b-eb2d494907df
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:3936f354-2cbc-4604-9dda-8667a0f27c2b'
+  module:
+    - block_content
+  theme:
+    - bodeguita
+id: footerleft
+theme: bodeguita
+region: footer_first
+weight: -6
+provider: null
+plugin: 'block_content:3936f354-2cbc-4604-9dda-8667a0f27c2b'
+settings:
+  id: 'block_content:3936f354-2cbc-4604-9dda-8667a0f27c2b'
+  label: '¿Cómo funciona?'
+  label_display: visible
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }
