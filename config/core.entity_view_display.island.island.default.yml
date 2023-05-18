@@ -2,8 +2,11 @@ uuid: 5386dcf3-bc20-40a6-83e4-3d456b38baf5
 langcode: en
 status: true
 dependencies:
+  config:
+    - field.field.island.island.field_image
   module:
     - bdgt_core
+    - image
     - text
 id: island.island.default
 targetEntityType: island
@@ -16,6 +19,17 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_image:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 3
     region: content
   label:
     type: string

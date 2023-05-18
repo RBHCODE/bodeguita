@@ -2,10 +2,6 @@ uuid: 356e6342-8c75-4692-85b7-7112af729678
 langcode: en
 status: true
 dependencies:
-  content:
-    - 'block_content:basic:f34ca585-778b-40fc-b9b4-58a212764e9c'
-  module:
-    - block_content
   theme:
     - bodeguita
 id: footerright

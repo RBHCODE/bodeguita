@@ -1,0 +1,29 @@
+uuid: 7ccb1370-90bf-4ca3-bf73-2e6b158edb7f
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.destination
+  module:
+    - system
+    - views
+  theme:
+    - bodeguita
+id: views_block__destination_block_1
+theme: bodeguita
+region: content
+weight: -6
+provider: null
+plugin: 'views_block:destination-block_1'
+settings:
+  id: 'views_block:destination-block_1'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /products

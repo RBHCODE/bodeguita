@@ -1,0 +1,10 @@
+uuid: 8426d713-2109-4c20-b7c3-c23d0a370b95
+langcode: en
+status: true
+dependencies:
+  module:
+    - bdgt_core
+id: island.card
+label: Card
+targetEntityType: island
+cache: true

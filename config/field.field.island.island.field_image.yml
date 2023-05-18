@@ -1,0 +1,38 @@
+uuid: 10e91d9e-8188-4be0-8bb1-dd96c3704f37
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.island.field_image
+  module:
+    - bdgt_core
+    - image
+id: island.island.field_image
+field_name: field_image
+entity_type: island
+bundle: island
+label: Image
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png gif jpg jpeg'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image
