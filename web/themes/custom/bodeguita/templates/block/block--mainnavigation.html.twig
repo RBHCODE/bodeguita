@@ -38,6 +38,7 @@
     'navigation',
     'menu--' ~ derivative_plugin_id|clean_class,
     'w-100',
+    'px-5',
     'my-5'
 ]
 %}
@@ -51,8 +52,15 @@
     <h2{{ title_attributes.setAttribute('id', heading_id) }}>{{ configuration.label }}</h2>
     {{ title_suffix }}
 
-    {# Menu. #}
-    {% block content %}
-        {{ content }}
-    {% endblock %}
+    <div class="w-100 d-flex container-fluid align-items-center">
+        <a class="navbar-brand" href="#">
+            <img class="float-end" width="180" src="https://res.cloudinary.com/dfcqfoabr/image/upload/v1684508158/logo-cartagena_1_jp9psy.svg" alt="...">
+        </a>
+        <div class="w-100">
+            {# Menu. #}
+            {% block content %}
+                {{ content }}
+            {% endblock %}
+        </div>
+    </div>
 </nav>
