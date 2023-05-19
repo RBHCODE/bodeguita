@@ -12,9 +12,9 @@ provider: null
 plugin: 'block_content:8495b09b-aca7-4639-b200-f77cba1e9c0b'
 settings:
   id: 'block_content:8495b09b-aca7-4639-b200-f77cba1e9c0b'
-  label: 'Footer center bottom'
+  label: 'Término de uso'
   label_display: visible
-  provider: block_content
+  provider: core
   status: true
   info: ''
   view_mode: full

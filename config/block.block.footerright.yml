@@ -12,9 +12,9 @@ provider: null
 plugin: 'block_content:f34ca585-778b-40fc-b9b4-58a212764e9c'
 settings:
   id: 'block_content:f34ca585-778b-40fc-b9b4-58a212764e9c'
-  label: 'Footer right'
+  label: Socios
   label_display: visible
-  provider: block_content
+  provider: core
   status: true
   info: ''
   view_mode: full

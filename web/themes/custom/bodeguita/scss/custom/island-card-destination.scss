@@ -1,0 +1,21 @@
+.island-card-destination {
+
+  div.view-content.row {
+    .views-row {
+      width: unset;
+      article.contextual-region {
+        display: flex !important;
+        flex-direction: column;
+        img {
+          -webkit-box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+          box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+          border-radius: var(--bs-border-radius) !important;
+        }
+
+        div.field.field--name-label.field--type-string.field--label-hidden.field__item {
+          text-align: center;
+        }
+      }
+    }
+  }
+}
