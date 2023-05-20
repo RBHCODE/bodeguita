@@ -1,0 +1,6 @@
+sail-calendar:
+  js:
+    js/sail-calendar.js: {}
+  css:
+    component:
+      css/sail-calendar.css: {}

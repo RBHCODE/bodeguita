@@ -5,3 +5,11 @@ entity.sail.settings:
     _title: 'Sail'
   requirements:
     _permission: 'administer sail'
+
+bdgt_sail.sail_calendar:
+  path: '/sail-calendar'
+  defaults:
+    _title: 'Sails'
+    _controller: '\Drupal\bdgt_sail\Controller\BdgtSailController::build'
+  requirements:
+    _permission: 'access content'
