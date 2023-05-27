@@ -17,6 +17,10 @@ function bdgt_sail_theme() {
     'sail' => [
       'render element' => 'elements',
     ],
+  'sail-calendar' => [
+      'template' => 'sail-calendar',
+      'variables' => [],
+  ]
   ];
 }
 

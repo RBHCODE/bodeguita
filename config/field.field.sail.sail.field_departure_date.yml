@@ -1,0 +1,21 @@
+uuid: 61bf48a3-377b-4f1a-a5e8-63d30eb795e7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.sail.field_departure_date
+  module:
+    - bdgt_sail
+    - datetime
+id: sail.sail.field_departure_date
+field_name: field_departure_date
+entity_type: sail
+bundle: sail
+label: 'Departure Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

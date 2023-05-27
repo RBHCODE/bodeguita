@@ -1,0 +1,24 @@
+uuid: 0856cb37-66a2-4f66-a395-f76f8bcd561c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.sail.field_departure_time
+  module:
+    - bdgt_sail
+    - timefield
+id: sail.sail.field_departure_time
+field_name: field_departure_time
+entity_type: sail
+bundle: sail
+label: 'Departure Time'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  totime: ''
+  weekly_summary: 0
+  weekly_summary_with_label: 0
+field_type: timefield

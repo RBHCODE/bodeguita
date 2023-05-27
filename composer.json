@@ -25,7 +25,10 @@
         "drupal/restui": "^1.21",
         "drupal/bootstrap_barrio": "^5.5",
         "drupal/bootstrap_sass": "^5.0",
-        "drupal/views_slideshow": "^5.0"
+        "drupal/views_slideshow": "^5.0",
+        "drupal/timefield": "^1.0",
+        "wikimedia/composer-merge-plugin": "^2.1",
+        "fgelinas/timepicker": "dev-master"
     },
     "require-dev": {
         "drupal/core-dev": "^9.2",
@@ -34,9 +37,14 @@
     "conflict": {
         "drupal/drupal": "*"
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "extra": {
+        "merge-plugin": {
+            "include": [
+                "web/modules/contrib/timefield/composer.libraries.json"
+            ]
+        },
         "drupal-scaffold": {
             "locations": {
                 "web-root": "./web"
@@ -85,7 +93,8 @@
             "cweagans/composer-patches": true,
             "drupal/core-composer-scaffold": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "phpstan/extension-installer": true
+            "phpstan/extension-installer": true,
+            "wikimedia/composer-merge-plugin": true
         }
     }
 }

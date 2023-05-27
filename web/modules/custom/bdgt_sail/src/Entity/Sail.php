@@ -118,14 +118,7 @@ class Sail extends RevisionableContentEntityBase implements SailInterface {
       ->setDisplayConfigurable('view', TRUE)
       ->setRequired(TRUE);
 
-    $fields['departure_time'] = BaseFieldDefinition::create('datetime')
-      ->setLabel(new TranslatableMarkup('Departure time'))
-      ->setRevisionable(TRUE)
-      ->setRequired(TRUE)
-      ->setDescription(new TranslatableMarkup('The departure time.'))
-      ->setSetting('datetime_type', DateTimeItem::DATETIME_TYPE_DATETIME)
-      ->setDisplayConfigurable('form', TRUE)
-      ->setDisplayConfigurable('view', TRUE);
+
 
     $fields['wait_time'] = BaseFieldDefinition::create('integer')
       ->setRevisionable(TRUE)

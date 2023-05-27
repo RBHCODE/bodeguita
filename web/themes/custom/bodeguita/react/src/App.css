@@ -1,0 +1,15 @@
+
+.occupied {
+  background-color: #4caf50;
+  padding: 5px;
+  border-radius: 5px;
+  color: white;
+}
+
+table {
+  font-size: 13px;
+}
+
+td, th {
+  border: 1px solid #ddd;
+}

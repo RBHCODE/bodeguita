@@ -18,7 +18,8 @@ Get all available sails.
         "departure_time": "2023-05-17T22:25:18",
         "arrival_time": "",
         "wait_time": "",
-        "size": "1"
+        "size": "1",
+        "dock": "1"
     },
     {
         "label": "Second Sail",
@@ -26,7 +27,8 @@ Get all available sails.
         "departure_time": "2023-06-03T13:00:59",
         "arrival_time": "",
         "wait_time": "",
-        "size": "1"
+        "size": "1",
+        "dock": "2"
     }
 ]
 ```

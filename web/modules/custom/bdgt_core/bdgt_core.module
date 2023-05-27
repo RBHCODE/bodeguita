@@ -23,7 +23,7 @@ function bdgt_core_theme() {
     ],
     'island' => [
       'render element' => 'elements',
-    ],
+    ]
   ];
 }
 
