@@ -20,7 +20,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: Destination
+      title: Destinos
       fields:
         label:
           id: label

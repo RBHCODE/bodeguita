@@ -155,13 +155,13 @@ display:
       style:
         type: grid
         options:
-          grouping: {  }
-          columns: 4
+          uses_fields: false
+          columns: 3
           automatic_width: true
           alignment: horizontal
-          row_class_custom: ''
+          row_class_custom: 'row row-cols-1 row-cols-sm-2 row-cols-md-3'
           row_class_default: true
-          col_class_custom: ''
+          col_class_custom: col
           col_class_default: true
       row:
         type: 'entity:node'
@@ -255,10 +255,11 @@ display:
             random: 0
             pause: 1
             pause_on_click: 0
-            action_advanced: 1
+            action_advanced: 0
             start_paused: 1
             remember_slide: 0
             remember_slide_days: '1'
+            pause_in_middle: 0
             pause_when_hidden: 0
             pause_when_hidden_type: full
             amount_allowed_visible: ''
@@ -271,6 +272,9 @@ display:
             wait_for_image_load_timeout: '3000'
             cleartype: 0
             cleartypenobg: 0
+            advanced_options_choices: '0'
+            advanced_options_entry: ''
+            advanced_options: '{}'
       row:
         type: 'entity:node'
         options:
