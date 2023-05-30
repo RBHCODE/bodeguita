@@ -7,6 +7,35 @@ import { format } from 'date-fns';
 let startTime = 7 * 60;
 let endTime = 22 * 60;
 
+
+/**
+ * Convert from time in format 4:00pm to minutes
+ */
+function fromTimeToMinutes(time) {
+    // Split the time into hours and minutes
+    const timeParts = time.split(':');
+    let hours = parseInt(timeParts[0]);
+
+    // Extract the minutes
+    const minutes = parseInt(timeParts[1].substr(0, 2));
+
+    // Check if it's AM or PM
+    const isPM = timeParts[1].substr(2).toLowerCase() === 'pm';
+
+    // Convert hours to 24-hour format
+    if (hours === 12 && !isPM) {
+        hours = 0;
+    } else if (hours < 12 && isPM) {
+        hours += 12;
+    }
+
+    // Calculate the total minutes
+    const totalMinutes = (hours * 60) + minutes;
+
+    return totalMinutes;
+}
+
+
 function App() {
     const [docks, setDocks] = useState([]);
     const [listOfSails, setListOfSails] = useState([]);
@@ -18,15 +47,17 @@ function App() {
             headers: {
                 'Content-Type': 'application/json',
                 'Accept': 'application/json',
+                //TODO: This should be from the user session
                 'Authorization': 'Basic ' + btoa('admin:admin'),
             }
         })
             .then((response) => response.json())
             .then((sails) => {
                 setDocks([...new Set(sails.map(sail => sail.dock_name))]); // Extract distinct dock names
+                console.info("Setting sails")
                 setListOfSails(sails.map(sail => ({
                     boat: sail.label,
-                    time: new Date(sail.departure_time).getHours() * 60,
+                    time: fromTimeToMinutes(sail.departure_time),
                     dock: sail.dock_name,
                     waitingTime: parseInt(sail.wait_time),
                 })));
@@ -75,7 +106,9 @@ function App() {
                                 const boat = findBoatAt(dockName, time);
                                 return (
                                     <td key={`dock-${i + 1}-time-${time}`}>
+                                        <div className="slot">
                                         {boat ? <div className='occupied'>{boat}</div> : null}
+                                        </div>
                                     </td>
                                 );
                             })}
