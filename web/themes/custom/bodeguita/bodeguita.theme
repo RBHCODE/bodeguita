@@ -52,14 +52,15 @@ foreach($events as $key=>$val){
     $dock = $sail->dock->entity->label->value;
  
     $sail_status = $sail->field_sail_status->value;
+
    $sdate = date('H:i', strtotime($val['start']));
    $etn = strtotime($val['end']);
    $et =  strtotime($val['end']) +60;
    $edate = date('H:i', $et);
    $tslot = $sdate.'/'.$edate;
    $capcity = 32;
-    $events[$key]['backgr'
-        . 'oundColor'] = $colors[$color];
+    $events[$key]['backgroundColor'] = $colors[$color];
+
    $status = '<i class="bi bi-alarm-fill text-warning"></i>';
     switch ($sail_status){
         case 'Cancelled':
