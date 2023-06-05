@@ -1,0 +1,125 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : Jun 2, 2023, 2:14:24 AM 2EBCB2
+    Author     : ceo
+*/
+
+ .fc-time-grid .fc-slats td, .fc .fc-timegrid-slot{
+     height: 5em !important;
+ }
+ .fc .fc-theme-standard td, .fc .fc-theme-standard th, .fc td, .fc th{
+     border: 5px solid #fff;
+ }
+ 
+ .fc .fc-timegrid-col, .fc .fc-timegrid-col.fc-day-today{
+         background-color: #DCDDDF;
+ }
+ 
+ .fc-col-header-cell{
+      background-color: #2EBCB2;
+      color: #fff;
+ }
+.fc .fc-timegrid-axis-frame{
+     justify-content: center;
+ }
+ 
+ .fc .fc-timegrid-col.fc-timegrid-axis, .fc-timegrid-axis-frame {
+     background: #fff;
+     color: #E63F3F;
+     font-weight: 600;
+ }
+ .sailcellwrap{
+     padding: 2px;
+     box-sizing: border-box;
+ }
+ 
+ .fc-timegrid-slot-label{
+       color: #E63F3F;
+     font-weight: 600;
+ }
+ .sail-cell-item.sail_code{
+     color: #CECC2A;
+     font-size: .8rem;
+     text-align: right;  
+
+ }
+ .sail-cell-item.sail_boat{
+     color: #655D63;
+     
+ }
+  .sail-cell-item.sail_operator span{
+     color: #655D63;
+     flex: 1;
+     color: #CECC2A;
+     font-size: .8rem;
+ }
+ 
+ .sail-cell-item.sail_operator{
+     display: flex;
+     justify-content: flex-end;
+   
+ }
+ .sail-cell-item.sail_operator .bi{
+     font-size: 1.2rem;
+ }
+ .sail_boat h5{
+     font-size:1.3rem;
+     margin-bottom: 0;
+ }
+ 
+ .fc .fc-event{
+     border: 1px solid #ccc;
+ }
+ .color-back{
+     background: rgb(25, 186, 178) ;
+ }
+ .color-text{
+     color:  rgb(25, 186, 178) ;
+ }
+ 
+ .boat-info-right{
+     text-align: right;
+ }
+ 
+ .dialogright, .boat-info-right,.time-info-right  {
+     flex: 1;
+ }
+ .dialogwrap .dock-label{
+     font-size: 2.5rem;
+     color: #fff;
+     font-weight: 600;
+     border-radius: 5px;
+     padding: 0px 5px 0px 5px;
+     
+     
+ }
+ 
+ .dialogwrap .time-wrapper{
+     font-size: 1.5rem;
+     padding-left: 10px;
+ }
+ .dialogwrap .boat-info-left h4{
+     color: #655D63;
+ }
+ .dialogwrap .sail-time{
+     border: 1px solid #ddd;
+     border-radius: 5px;
+     padding: 0.7rem;
+     color: #E63F3F;
+     font-weight: 600;
+ }
+ .sail-button-wrapper{
+     flex: 1;
+ }
+ .boat-capacity{
+     flex: 1;
+ }
+ .sail-button-wrapper a{
+     display: block;
+     padding-left: 10px;
+     padding-right: 10px;
+ }

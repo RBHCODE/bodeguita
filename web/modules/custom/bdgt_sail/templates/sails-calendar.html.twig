@@ -1,0 +1,47 @@
+{#
+/**
+ * @file
+ * Default theme implementation to present a sail entity.
+ *
+ * This template is used when viewing a canonical sail page,
+ *
+ * Available variables:
+ * - content: A list of content items. Use 'content' to print all content, or
+ *   print a subset such as 'content.label'.
+ * - attributes: HTML attributes for the container element.
+ *
+ * @see template_preprocess_sail()
+ */
+#}
+
+<div class="dialogwrap d-flex">
+    <div class="dialogleft">
+        <img src="{{ boat_photo_uri }} " alt="test" />
+    </div>
+    <div class="dialogright p-3">
+        <div class="right-item boat-info d-flex">
+            <div class="boat-info-left">
+                <h4 class="m-0">{{ boat }}</h4>
+                <span class="text-muted">{{ operator }}</span>
+            </div>
+            <div class="boat-info-right ">
+                <span class="color-text ">{{ code }}</span>
+            </div>
+        </div>
+            <div class="right-item d-flex">
+                 <div class="time-info-left ">
+                <div class="color-text">Muelle</div>
+                <div class="color-back dock-label  mt-1 ">{{ dock }}</div>
+            </div>
+            <div class="time-info-right ">
+                
+                <div class="text-muted text-center">Hora de Zarpe</div>
+                <div class="time-wrapper mt-1 "><div class="text-center sail-time">9:00/9:30</div></div>
+            </div>
+            </div>
+            <div class="right-item mt-3 d-flex">
+                <div class="text-muted text-left boat-capacity">Capacity: 32</div>
+                <div class="sail-button-wrapper text-center"><a href="/" class="btn btn-danger">Edit</a></div>
+            </div>
+    </div>
+</div>
