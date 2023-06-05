@@ -97,3 +97,8 @@
 #/.env
 config.local.yml
 /web.iml
+/nbproject/private/
+/nbproject
+web/themes/custom/bodeguita/react/node_modules/
+web/newhtml.html
+web/sites/development.services.yml

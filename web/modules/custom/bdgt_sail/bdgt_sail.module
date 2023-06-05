@@ -20,6 +20,16 @@ function bdgt_sail_theme() {
   'sail-calendar' => [
       'template' => 'sail-calendar',
       'variables' => [],
+  ],
+      'sails-calendar' => [
+      'template' => 'sails-calendar',
+      'variables' => [
+          'boat' =>NULL,
+          'operator' =>NULL,
+          'boat_photo_uri' => NULL,
+          'code' => NULL,
+          'dock' => NULL,
+      ],
   ]
   ];
 }

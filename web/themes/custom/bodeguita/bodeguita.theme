@@ -6,7 +6,9 @@
  */
 
 use Drupal\Core\Form\FormStateInterface;
-
+use Drupal\content_moderation\Entity\ContentModerationState;
+use Drupal\media\Entity\Media;
+use Drupal\image\Entity\ImageStyle;
 /**
  * Implements hook_form_system_theme_settings_alter() for settings form.
  *
@@ -29,4 +31,70 @@ function bodeguita_form_system_theme_settings_alter(&$form, FormStateInterface $
     'bg-white' => t('White'),
     'bg-transparent' => t('Transparent'),
   );
+}
+
+function bodeguita_preprocess_views_view_fullcalendar(array &$variables) {
+  // Fullcalendar View preprocess service.
+$options = $variables['#attached']['drupalSettings']['fullCalendarView'][0]['calendar_options'];
+$opsarray = json_decode($options, true);
+
+$events = $opsarray['events'];
+$colors = ['#FFFC03', '#CBCBFE', '#FFFDCB', '#3EFFFF'];
+foreach($events as $key=>$val){
+    
+    $sid = $val['eid'];
+    $scontroller = \Drupal::entityTypeManager()->getStorage('sail');
+    $sail = $scontroller->load($sid);
+    $boat = $val['title'];
+    $operator = $sail->operator->entity->label->value;
+    $codigo = $sail->field_codigo->value;
+    $color =  array_rand($colors, 1);
+    $dock = $sail->dock->entity->label->value;
+ 
+    $sail_status = $sail->field_sail_status->value;
+    $events[$key]['backgroundColor'] = $colors[$color];
+   $status = '<i class="bi bi-alarm-fill text-warning"></i>';
+    switch ($sail_status){
+        case 'Cancelled':
+            $status = '<i class="bi bi-x-circle-fill text-danger"></i>';
+            
+            break;
+        case 'approved':
+            $status = '<i class="bi bi-check-circle-fill text-success"></i>';
+            
+            break;
+    }
+    $events[$key]['title'] = '<div class="sailcell">'
+            . ' <div class="sailcellwrap"> <div class="sail_code sail-cell-item"><span>Codigo: '.$codigo.'</span></div>  <div class="sail_boat sail-cell-item"><h5>'.$boat.'</h5></div>  <div class="sail_operator sail-cell-item"><span>'.$operator.'</span> '.$status.' </div> </div>'
+            . '</div>';
+    // Override Modal box 
+    $boat_photo_uri = $sail->boat->entity->field_photo->entity->uri->value; 
+    $styled_image_url = ImageStyle::load('medium')->buildUrl($boat_photo_uri);
+    $twigFilePath = drupal_get_path('module', 'bdgt_sail') . '/templates/sails-calendar.html.twig';
+    $twigService = \Drupal::service('twig');
+    $template = $twigService->loadTemplate($twigFilePath);
+    $markup = $template->render(['boat'=>$boat, 'boat_photo_uri'=>$styled_image_url,'operator'=> $operator,'code'=> 'Codigo: '.$codigo, 'dock'=>$dock]);
+    $events[$key]['des']  = $markup;
+  //  dump($prop_photo_uri);
+//$content_moderation_state = ContentModerationState::loadFromModeratedEntity($sail);
+//$state_name = $content_moderation_state->get('moderation_state')->value;
+//  $workflow = $content_moderation_state->get('workflow')->entity;
+//    $state_label = $workflow->get('type_settings')['states'][$state_name]['label'];
+
+}
+
+$opsarray['events'] = $events;
+//dump($opsarray);
+$nids = \Drupal::entityQuery('dock')
+   
+    ->execute();
+$controller = \Drupal::entityTypeManager()->getStorage('dock');
+$docks = $controller->loadMultiple($nids);
+$cdocks = [];
+foreach($docks as $dock){
+    $cdocks[]= ['id'=>$dock->id->value, 'title'=> 'MUELLI '.$dock->label->value];
+}
+$opsarray['resources'] = $cdocks;
+$variables['#attached']['drupalSettings']['fullCalendarView'][0]['calendar_options'] = json_encode($opsarray);
+
 }

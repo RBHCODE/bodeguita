@@ -3,10 +3,37 @@ import './App.css';
 import "react-datepicker/dist/react-datepicker.css";
 import DatePicker from 'react-datepicker';
 import { format } from 'date-fns';
+import FullCalendar from '@fullcalendar/react';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import timeGridPlugin from '@fullcalendar/timegrid';
+import interactionPlugin from '@fullcalendar/interaction';
+import resourceTimeGridPlugin from '@fullcalendar/resource-timegrid';
 
 let startTime = 7 * 60;
 let endTime = 22 * 60;
-
+const resources = [
+        { id: 'a', title: 'Dock A1' },
+        { id: 'b', title: 'Dock A2'},
+        { id: 'c', title: 'Dock A3' },
+       
+      ];
+const events = [
+  {
+    id: 1,
+    title: 'Boat 1',
+    start: '2023-06-02T10:00:00',
+    end: '2023-02-02T10:30:00',
+    resourceIds: ['a'],
+  },
+  {
+    id: 2,
+    title: 'Boat 2',
+    start: '2023-06-02T07:00:00',
+    end: '2023-06-02T07:30:00',
+     resourceIds: ['b'],
+  },
+  { id: 3, title: 'event 3', start: '2021-06-17', end: '2021-06-20' },
+];
 function App() {
     const [docks, setDocks] = useState([]);
     const [listOfSails, setListOfSails] = useState([]);
@@ -56,7 +83,7 @@ function App() {
         <div className='App'>
             <header className='App-header'>
                 <DatePicker selected={selectedDate} onChange={date => setSelectedDate(date)} />
-                <table border={1} style={{borderCollapse: 'collapse'}}>
+                {/* <table border={1} style={{borderCollapse: 'collapse'}}>
                     <thead>
                     <tr>
                         <th>Time/Dock</th>
@@ -82,8 +109,30 @@ function App() {
                         </tr>
                     ))}
                     </tbody>
-                </table>
+                </table> */}
             </header>
+            
+             <FullCalendar
+        schedulerLicenseKey = 'CC-Attribution-NonCommercial-NoDerivatives'
+        plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin,resourceTimeGridPlugin]}
+        initialView="resourceTimeGridDay"
+        headerToolbar={{
+          center: 'dayGridMonth,timeGridWeek,resourceTimeGridDay new',
+        }}
+        
+        customButtons={{
+          new: {
+            text: 'new',
+            click: () => console.log('new event'),
+          },
+        }}
+        events={events}
+        resources = {resources}
+        eventColor="red"
+        nowIndicator
+        dateClick={(e) => console.log(e.dateStr)}
+        eventClick={(e) => console.log(e.event.id)}
+      />
         </div>
     );
 }
