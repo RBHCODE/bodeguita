@@ -19,7 +19,18 @@
 - Run `ddev auth ssh` to authenticate with Pantheon.
 - Download the db from the Pantheon site and import it to the local environment.`ddev pull pantheon`
 - Run `ddev drush bdgt:pending` to update the database.
-- Run `ddev drush uli` to get the login link. 
+- Run `ddev drush uli` to get the login link.
+
+**To update the theme you should**
+- Install nodejs
+- Install Gulp (npm install gulp-cli -g)
+- Run gulp in web/themes/custom/bodeguita
+
+**To update the react Component you should**
+- Install nodejs
+- Run npm run build in web/themes/custom/bodeguita/react
+
+
 
 ## Develop tools
 - [Drush](https://www.drush.org/en/master/) Cheat Sheet. [Drush Cheat Sheet](https://drushcommands.com/drush-9x/)
