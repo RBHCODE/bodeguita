@@ -52,7 +52,14 @@ foreach($events as $key=>$val){
     $dock = $sail->dock->entity->label->value;
  
     $sail_status = $sail->field_sail_status->value;
-    $events[$key]['backgroundColor'] = $colors[$color];
+   $sdate = date('H:i', strtotime($val['start']));
+   $etn = strtotime($val['end']);
+   $et =  strtotime($val['end']) +60;
+   $edate = date('H:i', $et);
+   $tslot = $sdate.'/'.$edate;
+   $capcity = 32;
+    $events[$key]['backgr'
+        . 'oundColor'] = $colors[$color];
    $status = '<i class="bi bi-alarm-fill text-warning"></i>';
     switch ($sail_status){
         case 'Cancelled':
@@ -73,7 +80,7 @@ foreach($events as $key=>$val){
     $twigFilePath = drupal_get_path('module', 'bdgt_sail') . '/templates/sails-calendar.html.twig';
     $twigService = \Drupal::service('twig');
     $template = $twigService->loadTemplate($twigFilePath);
-    $markup = $template->render(['boat'=>$boat, 'boat_photo_uri'=>$styled_image_url,'operator'=> $operator,'code'=> 'Codigo: '.$codigo, 'dock'=>$dock]);
+    $markup = $template->render(['boat'=>$boat, 'boat_photo_uri'=>$styled_image_url,'operator'=> $operator,'code'=> 'Codigo: '.$codigo, 'dock'=>$dock, 'tslot'=>$tslot, 'capacity'=>$capcity ]);
     $events[$key]['des']  = $markup;
   //  dump($prop_photo_uri);
 //$content_moderation_state = ContentModerationState::loadFromModeratedEntity($sail);

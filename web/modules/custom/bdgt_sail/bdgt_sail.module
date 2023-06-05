@@ -29,6 +29,8 @@ function bdgt_sail_theme() {
           'boat_photo_uri' => NULL,
           'code' => NULL,
           'dock' => NULL,
+          'tslot' => NULL,
+          'capacity' => NULL,
       ],
   ]
   ];
