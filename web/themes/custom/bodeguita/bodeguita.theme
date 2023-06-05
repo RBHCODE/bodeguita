@@ -52,6 +52,8 @@ foreach($events as $key=>$val){
     $dock = $sail->dock->entity->label->value;
  
     $sail_status = $sail->field_sail_status->value;
+   
+    
     $events[$key]['backgroundColor'] = $colors[$color];
    $status = '<i class="bi bi-alarm-fill text-warning"></i>';
     switch ($sail_status){
@@ -59,7 +61,7 @@ foreach($events as $key=>$val){
             $status = '<i class="bi bi-x-circle-fill text-danger"></i>';
             
             break;
-        case 'approved':
+        case 'Approved':
             $status = '<i class="bi bi-check-circle-fill text-success"></i>';
             
             break;
