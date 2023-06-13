@@ -123,3 +123,41 @@ and open the template in the editor.
      padding-left: 10px;
      padding-right: 10px;
  }
+ .form-required::after {
+      background-image: url(../images/required.svg);
+ }
+ 
+ .filter_wrapper{
+     background: #F6F6F6;
+ }
+ 
+ .filter_box{
+     border: 1px solid #ddd;
+     margin: 20px 0;
+     padding-left: 0;
+     padding-right: 0;
+     border-radius: 5px;
+ }
+ 
+ .filter-box-item{
+     min-height: 150px;
+     flex: 1;
+    
+ }
+ 
+ .option-box{
+     background: #fff;
+     border-radius: 5px;
+     padding: 10px;
+     box-shadow: 0 1px 2px 0 rgba(48, 48, 48, .30), 0 1px 3px 1px rgba(48, 48, 48, .15);
+ }
+ 
+ .option-box a{
+     flex: 1;
+     text-align: center;
+ }
+ 
+ .filter-box-item .option-box.placeholder{
+     min-height: 120px;
+     width: 100%;
+ }

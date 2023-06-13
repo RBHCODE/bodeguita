@@ -4,3 +4,13 @@ sail-calendar:
   css:
     component:
       css/sail-calendar.css: {}
+fullcalendar:
+  js:
+    js/fullcalendar_view.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal.ajax
+    - core/drupal
+    - core/drupalSettings
+    - core/jquery.once
+    - fullcalendar_view/libraries.fullcalendar

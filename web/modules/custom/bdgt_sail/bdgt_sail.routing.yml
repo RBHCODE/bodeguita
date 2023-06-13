@@ -12,3 +12,17 @@ bdgt_sail.sail_calendar:
     _title: 'Sail Calendar'
   requirements:
     _permission: 'access content'
+bdgt_sail.edit_sail_ajax:
+  path: '/ajax/bdgt_sail/sail/edit/{cid}/{eid}'
+  defaults:
+    _controller: '\Drupal\bdgt_sail\Controller\SailCalendarController::editSailAjax'
+    _title: 'Edit Sail'
+  requirements:
+    _permission: 'administer sail'    
+bdgt_sail.update_event:
+  path: '/sail-calendar-view-event-update'
+  defaults:
+    _controller: '\Drupal\bdgt_sail\Controller\CalendarEventController::updateEvent'
+  requirements:
+    _permission: 'access content'
+    

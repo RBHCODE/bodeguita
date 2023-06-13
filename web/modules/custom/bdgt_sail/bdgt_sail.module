@@ -8,6 +8,9 @@
 use Drupal\Core\Render\Element;
 use Drupal\bdgt_sail\Entity\Sail;
 use Drupal\user\UserInterface;
+use Drupal\media\Entity\Media;
+use Drupal\image\Entity\ImageStyle;
+use Drupal\fullcalendar_view\TimezoneService;
 
 /**
  * Implements hook_theme().
@@ -21,6 +24,12 @@ function bdgt_sail_theme() {
       'template' => 'sail-calendar',
       'variables' => [],
   ],
+      'sails-title' => [
+      'template' => 'sails-title',
+      'variables' => [
+          'sail' => NULL
+      ],
+  ],
       'sails-calendar' => [
       'template' => 'sails-calendar',
       'variables' => [
@@ -31,6 +40,8 @@ function bdgt_sail_theme() {
           'dock' => NULL,
           'tslot' => NULL,
           'capacity' => NULL,
+          'sid' => NULL,
+          'eid' => NULL,
       ],
   ]
   ];
@@ -86,6 +97,10 @@ function bdgt_sail_user_cancel($edit, UserInterface $account, $method) {
   }
 }
 
+function bdgt_sail_form_alter(&$form, \Drupal\Core\Form\FormStateInterface &$form_state, $form_id ){
+  //  dump($form);
+}
+
 /**
  * Implements hook_ENTITY_TYPE_predelete() for user entities.
  */
@@ -105,4 +120,59 @@ function bdgt_sail_user_predelete(UserInterface $account) {
   foreach (array_keys($sail_ids) as $revision_id) {
     $storage->deleteRevision($revision_id);
   }
+}
+
+function theme_sail_des($sail, $val){
+     $boat = $sail->boat->title;
+     $sid = $val['eid'];
+    $operator = $sail->operator->entity->label->value;
+    $did = $sail->dock->entity->id->value;
+    $codigo = $sail->field_codigo->value;  
+    $dock = $sail->dock->entity->label->value; 
+    $sail_status = $sail->field_sail_status->value;
+   $tzs = new Drupal\fullcalendar_view\TimezoneService();
+   $tz = date_default_timezone_get();
+   $starttime = $tzs->utcToLocal($sail->arrival_time->value, $tz);
+   $endtime = $tzs->utcToLocal($sail->field_departure_time->value, $tz);
+   $sdate = date('H:i', strtotime($starttime));
+   $etn = strtotime($endtime);
+   $et =  strtotime($endtime) +60;
+   $edate = date('H:i', $et);
+   $tslot = $sdate.'/'.$edate;
+   $capcity = 32;
+    $boat_photo_uri = $sail->boat->entity->field_photo->entity->uri->value; 
+    $styled_image_url = ImageStyle::load('medium')->buildUrl($boat_photo_uri);
+    $twigFilePath = drupal_get_path('module', 'bdgt_sail') . '/templates/sails-calendar.html.twig';
+    $twigService = \Drupal::service('twig');
+    $template = $twigService->loadTemplate($twigFilePath);
+    $markup = $template->render(['boat'=>$boat, 'boat_photo_uri'=>$styled_image_url,'operator'=> $operator,'code'=> 'Codigo: '.$codigo, 'dock'=>$dock, 'tslot'=>$tslot, 'capacity'=>$capcity, 'sid'=>$sid, 'eid'=>$val['id'] ]);
+    return $markup;
+}
+
+function theme_sail_title($sail){    
+    $codigo = $sail->field_codigo->value;  
+    $dock = $sail->dock->entity->label->value; 
+    $sail_status = $sail->field_sail_status->value;
+     $status = '<i class="bi bi-alarm-fill text-warning"></i>';
+    switch ($sail_status){
+        case 'Cancelled':
+            $status = '<i class="bi bi-x-circle-fill text-danger"></i>';
+            
+            break;
+        case 'Approved':
+            $status = '<i class="bi bi-check-circle-fill text-success"></i>';
+            
+            break;
+    }
+
+    $gensail = [];
+    $gensail['boat'] =  $sail->boat->entity->label->value;
+    $gensail['status'] =  $status;
+    $gensail['operator'] =  $sail->operator->entity->label->value;
+    $gensail['codigo'] =   $sail->field_codigo->value;  
+    $twigFilePath = drupal_get_path('module', 'bdgt_sail') . '/templates/sails-title.html.twig';
+    $twigService = \Drupal::service('twig');
+    $template = $twigService->loadTemplate($twigFilePath);
+    $markup = $template->render(['sail'=>$gensail]);
+    return $markup;
 }

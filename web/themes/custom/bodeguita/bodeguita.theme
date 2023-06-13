@@ -35,10 +35,49 @@ function bodeguita_form_system_theme_settings_alter(&$form, FormStateInterface $
 
 function bodeguita_preprocess_views_view_fullcalendar(array &$variables) {
   // Fullcalendar View preprocess service.
-$options = $variables['#attached']['drupalSettings']['fullCalendarView'][0]['calendar_options'];
+  $variables['#attached']['library'][] = 'dn_students/dn_students';  
+    // override calendar view js file
+if (($k = array_search('fullcalendar_view/fullcalendar', $variables['#attached']['library'])) !== false) {
+     $variables['#attached']['library'][$k] = 'bdgt_sail/fullcalendar';
+}
+
+foreach($variables['#attached']['drupalSettings']['fullCalendarView'] as $ckey=>$cval){
+$options = $cval['calendar_options'];
 $opsarray = json_decode($options, true);
 
+ // override calendar option 
+if(isset($opsarray['plugins'])) unset($opsarray['plugins']);
+if(isset($opsarray['defaultDate'])) unset($opsarray['defaultDate']);
+ $opsarray['headerToolbar'] = [
+          'left' => $opsarray['header']['left'],
+          'center' => 'title',
+        'right' => 'dayGridMonth,timeGridWeek,resourceTimeGridDay'
+        ];
+ 
+ $opsarray['headerToolbar'] = [
+          'left' => '',
+          'center' => '',
+        'right' => ''
+        ];
+ 
+ if(isset($opsarray['header'])) unset($opsarray['header']);
+ if(isset($opsarray['minTime'])){
+     $opsarray['slotMinTime'] = $opsarray['minTime'];
+     unset($opsarray['minTime']);
+ }
+ if(isset($opsarray['maxTime'])){
+      $opsarray['slotMaxTime'] = $opsarray['maxTime'];
+     unset($opsarray['maxTime']);
+ }
+ $opsarray['allDaySlot'] = false;
+ $opsarray['schedulerLicenseKey'] = 'CC-Attribution-NonCommercial-NoDerivatives';
+ $opsarray['initialView'] = 'resourceTimeGridDay';
+ unset($opsarray['defaultView']);
+ unset($opsarray['eventLimit']);
+
 $events = $opsarray['events'];
+
+
 $colors = ['#FFFC03', '#CBCBFE', '#FFFDCB', '#3EFFFF'];
 foreach($events as $key=>$val){
     
@@ -47,42 +86,23 @@ foreach($events as $key=>$val){
     $sail = $scontroller->load($sid);
     $boat = $val['title'];
     $operator = $sail->operator->entity->label->value;
+    $did = $sail->dock->entity->id->value;
     $codigo = $sail->field_codigo->value;
     $color =  array_rand($colors, 1);
-    $dock = $sail->dock->entity->label->value;
- 
+    $dock = $sail->dock->entity->label->value; 
     $sail_status = $sail->field_sail_status->value;
-
-   $sdate = date('H:i', strtotime($val['start']));
-   $etn = strtotime($val['end']);
-   $et =  strtotime($val['end']) +60;
-   $edate = date('H:i', $et);
-   $tslot = $sdate.'/'.$edate;
-   $capcity = 32;
-    $events[$key]['backgroundColor'] = $colors[$color];
-
-   $status = '<i class="bi bi-alarm-fill text-warning"></i>';
-    switch ($sail_status){
-        case 'Cancelled':
-            $status = '<i class="bi bi-x-circle-fill text-danger"></i>';
-            
-            break;
-        case 'Approved':
-            $status = '<i class="bi bi-check-circle-fill text-success"></i>';
-            
-            break;
-    }
-    $events[$key]['title'] = '<div class="sailcell">'
-            . ' <div class="sailcellwrap"> <div class="sail_code sail-cell-item"><span>Codigo: '.$codigo.'</span></div>  <div class="sail_boat sail-cell-item"><h5>'.$boat.'</h5></div>  <div class="sail_operator sail-cell-item"><span>'.$operator.'</span> '.$status.' </div> </div>'
-            . '</div>';
+  
+   $events[$key]['backgroundColor'] = $colors[$color];
+   $events[$key]['resourceIds'] = [$did];
+   
+    $events[$key]['title'] = theme_sail_title($sail,$val);
     // Override Modal box 
-    $boat_photo_uri = $sail->boat->entity->field_photo->entity->uri->value; 
-    $styled_image_url = ImageStyle::load('medium')->buildUrl($boat_photo_uri);
-    $twigFilePath = drupal_get_path('module', 'bdgt_sail') . '/templates/sails-calendar.html.twig';
-    $twigService = \Drupal::service('twig');
-    $template = $twigService->loadTemplate($twigFilePath);
-    $markup = $template->render(['boat'=>$boat, 'boat_photo_uri'=>$styled_image_url,'operator'=> $operator,'code'=> 'Codigo: '.$codigo, 'dock'=>$dock, 'tslot'=>$tslot, 'capacity'=>$capcity ]);
+  
+    $markup = theme_sail_des($sail, $val);
+// $sform = \Drupal::formBuilder()->getForm('Drupal\bdgt_sail\Form\sailFormAjax');
+   // $markup = render($sform);
     $events[$key]['des']  = $markup;
+     
   //  dump($prop_photo_uri);
 //$content_moderation_state = ContentModerationState::loadFromModeratedEntity($sail);
 //$state_name = $content_moderation_state->get('moderation_state')->value;
@@ -103,6 +123,56 @@ foreach($docks as $dock){
     $cdocks[]= ['id'=>$dock->id->value, 'title'=> 'MUELLI '.$dock->label->value];
 }
 $opsarray['resources'] = $cdocks;
-$variables['#attached']['drupalSettings']['fullCalendarView'][0]['calendar_options'] = json_encode($opsarray);
+$variables['#attached']['drupalSettings']['fullCalendarView'][$ckey]['calendar_options'] = json_encode($opsarray);
+$doptions = $cval['dialog_options'];
+$dopsarray = json_decode($doptions, true);
+$dopsarray = [
+        'left' => 0,
+        'top' => 0,
+        'width' => 540,
+        'height' => 243,
+        'movable' => true, //Enable to be moved by mouse
+        'resizable' => true, //Enable to be resized by mouse
+        'style' =>  [
+          'backgroundColor' => 'rgba(255,255,255,0.9)',
+          'font-size' => '1rem'
+        ]
+      ];
+$variables['#attached']['drupalSettings']['fullCalendarView'][$ckey]['dialog_options'] = json_encode($dopsarray);
 
+}
+}
+
+function bodeguita_library_info_alter(array &$libraries, $module) {
+  if ('fullcalendar_view' == $module) {
+    // Use CDN instead of all local missing libraries.
+    // JSFrame.js
+//    $cdn_library = _fullcalendar_view_use_cdn_full_path($libraries, 'libraries.jsframe', 'js');
+//    if ($cdn_library) {
+//      $libraries['libraries.jsframe']['js'] = $cdn_library;
+//    }
+//    // Moment.js
+//    $cdn_library = _fullcalendar_view_use_cdn_full_path($libraries, 'libraries.moment', 'js');
+//    if ($cdn_library) {
+//      $libraries['libraries.moment']['js'] = $cdn_library;
+//    }
+//    // RRule js.
+//    $cdn_library = _fullcalendar_view_use_cdn_full_path($libraries, 'libraries.rrule', 'js');
+//    if ($cdn_library) {
+//      $libraries['libraries.rrule']['js'] = $cdn_library;
+//    }
+//    // Fullcalendar default theme.
+//    $cdn_library = _fullcalendar_view_use_cdn($libraries, 'libraries.fullcalendar-theme', 'css');
+//    if ($cdn_library) {
+//      $libraries['libraries.fullcalendar-theme']['css']['component'] = $cdn_library;
+//    }
+//    // Fullcalendar js.
+//    $cdn_library = _fullcalendar_view_use_cdn($libraries, 'libraries.fullcalendar', 'js');
+//    if ($cdn_library) {
+//      $libraries['libraries.fullcalendar']['js'] = $cdn_library;
+//    }
+      
+      //dump($libraries['libraries.fullcalendar']);
+      $libraries['libraries.fullcalendar']['js']['https://cdn.jsdelivr.net/npm/fullcalendar-scheduler@6.1.8/index.global.min.js']= ['type'=> 'external', 'minified'=>true];
+  }
 }
