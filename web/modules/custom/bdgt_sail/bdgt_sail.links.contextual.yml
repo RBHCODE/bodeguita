@@ -7,4 +7,5 @@ entity.sail.delete_form:
   route_name: entity.sail.delete_form
   group: sail
   title: Delete
-  weight: 10
+  weight: 10  
+  

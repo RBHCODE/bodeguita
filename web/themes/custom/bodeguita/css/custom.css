@@ -161,3 +161,15 @@ and open the template in the editor.
      min-height: 120px;
      width: 100%;
  }
+ 
+ .node-recurring-sail-edit-form .layout-region--node-main{
+     min-width: 100% !important;
+ }
+ 
+  .node-recurring-sail-edit-form  .layout-region--node-secondary{
+     display: none !important;
+ }
+ 
+ .field--name-field-departure-time-recurring .field-add-more-submit{
+     display: none;
+ }

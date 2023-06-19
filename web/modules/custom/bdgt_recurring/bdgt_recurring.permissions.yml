@@ -1,0 +1,13 @@
+administer recurring:
+  title: 'Administer Recurring Sail settings'
+  restrict access: true
+delete recurring:
+  title: Delete Recurring Sail
+create recurring:
+  title: Create Recurring Sail
+view recurring:
+  title: View Recurring Sail
+edit recurring:
+  title: Edit Recurring Sail
+
+

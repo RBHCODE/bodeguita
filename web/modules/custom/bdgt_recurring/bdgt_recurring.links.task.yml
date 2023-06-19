@@ -1,0 +1,22 @@
+entity.recurring.settings:
+  title: 'Settings'
+  route_name: entity.recurring.settings
+  base_route: entity.recurring.settings
+entity.recurring.view:
+  title: 'View'
+  route_name: entity.recurring.canonical
+  base_route: entity.recurring.canonical
+entity.recurring.edit_form:
+  title: 'Edit'
+  route_name: entity.recurring.edit_form
+  base_route: entity.recurring.canonical
+entity.recurring.delete_form:
+  title: 'Delete'
+  route_name: entity.recurring.delete_form
+  base_route: entity.recurring.canonical
+  weight: 10
+entity.recurring.collection:
+  title: 'Recurring Sails'
+  route_name: entity.recurring.collection
+  base_route: system.admin_content
+  weight: 10

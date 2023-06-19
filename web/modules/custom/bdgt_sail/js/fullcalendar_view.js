@@ -499,7 +499,7 @@ function formatAMPM(date) {
   
    $.fn.uploadToS3 = function(s,p,r,d) {
     // Your code here.
-    console.log('hellos3');
+ //   console.log('hellos3');
    var event =  drupalSettings.calendar[0].getEventById( s );
    event.setProp('title', p); 
    event.setResources(r);
@@ -516,7 +516,17 @@ function formatAMPM(date) {
 //        des: 'hello',
 //        resourceIds: [2],
 //            });
-//}
+//} sailTestEvent
+   $.fn.sailTestEvent = function(values, sail) {
+    // Your code here.
+    
+    console.log(values);
+   
+   console.log(sail);
+            
+          
+   
+  };
   
   $.fn.sailCreateEvent = function(title,start,end,des,r) {
     // Your code here.

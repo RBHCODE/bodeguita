@@ -4,7 +4,7 @@
  * @file
  * Functions to support theming in the SASS Starterkit subtheme.
  */
-
+use Drupal\bdgt_sail\TimezoneService;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\content_moderation\Entity\ContentModerationState;
 use Drupal\media\Entity\Media;
@@ -34,6 +34,15 @@ function bodeguita_form_system_theme_settings_alter(&$form, FormStateInterface $
 }
 
 function bodeguita_preprocess_views_view_fullcalendar(array &$variables) {
+    $view = $variables['view'];
+    // View index.
+ 
+    $tz = new TimezoneService();
+    $fields = $view->field;
+    $start_field_option = $fields[$start_field]->options;
+    $timezone = !empty($start_field_option['settings']['timezone']) ?
+    $start_field_option['settings']['timezone'] : date_default_timezone_get();
+    
   // Fullcalendar View preprocess service.
   $variables['#attached']['library'][] = 'dn_students/dn_students';  
     // override calendar view js file
@@ -54,11 +63,11 @@ if(isset($opsarray['defaultDate'])) unset($opsarray['defaultDate']);
         'right' => 'dayGridMonth,timeGridWeek,resourceTimeGridDay'
         ];
  
- $opsarray['headerToolbar'] = [
-          'left' => '',
-          'center' => '',
-        'right' => ''
-        ];
+// $opsarray['headerToolbar'] = [
+//          'left' => '',
+//          'center' => '',
+//        'right' => ''
+//        ];
  
  if(isset($opsarray['header'])) unset($opsarray['header']);
  if(isset($opsarray['minTime'])){
@@ -79,7 +88,8 @@ $events = $opsarray['events'];
 
 
 $colors = ['#FFFC03', '#CBCBFE', '#FFFDCB', '#3EFFFF'];
-foreach($events as $key=>$val){
+
+foreach($events as $key=> &$val){
     
     $sid = $val['eid'];
     $scontroller = \Drupal::entityTypeManager()->getStorage('sail');
@@ -90,18 +100,21 @@ foreach($events as $key=>$val){
     $codigo = $sail->field_codigo->value;
     $color =  array_rand($colors, 1);
     $dock = $sail->dock->entity->label->value; 
-    $sail_status = $sail->field_sail_status->value;
-  
-   $events[$key]['backgroundColor'] = $colors[$color];
-   $events[$key]['resourceIds'] = [$did];
+    $wait_time = $sail->dock->entity->section->entity->wait_time->value;
    
-    $events[$key]['title'] = theme_sail_title($sail,$val);
+    $sail_status = $sail->field_sail_status->value;
+ 
+   $val['backgroundColor'] = $colors[$color];
+   $val['resourceIds'] = [$did];
+   $val['end'] = $tz->addtimefromdock($val['start'],$timezone,"+$wait_time minutes" );
+ 
+    $val['title'] = theme_sail_title($sail,$val);
     // Override Modal box 
   
     $markup = theme_sail_des($sail, $val);
 // $sform = \Drupal::formBuilder()->getForm('Drupal\bdgt_sail\Form\sailFormAjax');
    // $markup = render($sform);
-    $events[$key]['des']  = $markup;
+    $val['des']  = $markup;
      
   //  dump($prop_photo_uri);
 //$content_moderation_state = ContentModerationState::loadFromModeratedEntity($sail);
@@ -110,6 +123,7 @@ foreach($events as $key=>$val){
 //    $state_label = $workflow->get('type_settings')['states'][$state_name]['label'];
 
 }
+
 
 $opsarray['events'] = $events;
 //dump($opsarray);

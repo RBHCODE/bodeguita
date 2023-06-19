@@ -1,0 +1,10 @@
+entity.recurring.edit_form:
+  route_name: entity.recurring.edit_form
+  group: recurring
+  title: Edit
+
+entity.recurring.delete_form:
+  route_name: entity.recurring.delete_form
+  group: recurring
+  title: Delete
+  weight: 10

@@ -21,6 +21,21 @@ class CalendarEventController extends ControllerBase {
    * @var \Drupal\Core\Access\CsrfTokenGenerator
    */
   protected $csrfToken;
+  
+  public function test(){
+      
+$controller = \Drupal::entityTypeManager()->getStorage('sail');
+$entities = $controller->loadMultiple();
+$controller->delete($entities);
+    
+      
+        $build = [
+      '#markup' => $this->t("hello"),
+    ];
+      
+        return $build;
+    
+  }
 
   /**
    * Construct the Controller.

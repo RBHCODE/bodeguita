@@ -1,0 +1,102 @@
+<?php
+
+/**
+ * @file
+ * Provides a recurring entity type.
+ */
+
+use Drupal\Core\Render\Element;
+use Drupal\bdgt_recurring\Entity\Dock;
+use Drupal\user\UserInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function bdgt_recurring_theme() {
+  return [
+    'recurring' => [
+      'render element' => 'elements',
+    ],
+   
+  ];
+}
+
+/**
+ * Prepares variables for recurring templates.
+ *
+ * Default template: recurring.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - elements: An associative array containing the recurring information and any
+ *     fields attached to the entity.
+ *   - attributes: HTML attributes for the containing element.
+ */
+function template_preprocess_recurring(array &$variables) {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  foreach (Element::children($variables['elements']) as $key) {
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+}
+
+
+
+/**
+ * Implements hook_user_cancel().
+ */
+function bdgt_recurring_user_cancel($edit, UserInterface $account, $method) {
+  switch ($method) {
+    case 'user_cancel_block_unpublish':
+      // Unpublish recurrings.
+      $storage = \Drupal::entityTypeManager()->getStorage('recurring');
+      $recurring_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->condition('status', 1)
+        ->execute();
+      foreach ($storage->loadMultiple($recurring_ids) as $recurring) {
+        $recurring->set('status', FALSE);
+        $recurring->save();
+      }
+   
+      break;
+
+    case 'user_cancel_reassign':
+      // Anonymize recurrings.
+      $storage = \Drupal::entityTypeManager()->getStorage('recurring');
+      $recurring_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->execute();
+      foreach ($storage->loadMultiple($recurring_ids) as $recurring) {
+        $recurring->setOwnerId(0);
+        $recurring->save();
+      }
+    
+      break;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_predelete() for user entities.
+ */
+function bdgt_recurring_user_predelete(UserInterface $account) {
+  // Delete recurrings.
+  $storage = \Drupal::entityTypeManager()->getStorage('recurring');
+  $recurring_ids = $storage->getQuery()
+    ->condition('uid', $account->id())
+    ->execute();
+  $recurrings = $storage->loadMultiple($recurring_ids);
+  $storage->delete($recurrings);
+  // Delete old revisions.
+  $recurring_ids = $storage->getQuery()
+    ->allRevisions()
+    ->condition('uid', $account->id())
+    ->execute();
+  foreach (array_keys($recurring_ids) as $revision_id) {
+    $storage->deleteRevision($revision_id);
+  }
+
+}
+
+
+
+

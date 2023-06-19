@@ -35,13 +35,13 @@ class sailFormAjax extends FormBase {
 
     $allowedValues = [];
 $entityType = 'sail';
-$fieldName = 'field_sail_status';
-$fields = \Drupal::service('entity_field.manager')->getFieldDefinitions($entityType, 'sail');
-if (array_key_exists($fieldName, $fields)) {
-  /** @var \Drupal\field\Entity\FieldConfig $fieldConfig */
-  $fieldConfig = $fields[$fieldName];
-  $allowedValues = $fieldConfig->getSetting('allowed_values');
-}
+//$fieldName = 'field_sail_status';
+//$fields = \Drupal::service('entity_field.manager')->getFieldDefinitions($entityType, 'sail');
+//if (array_key_exists($fieldName, $fields)) {
+//  /** @var \Drupal\field\Entity\FieldConfig $fieldConfig */
+//  $fieldConfig = $fields[$fieldName];
+//  $allowedValues = $fieldConfig->getSetting('allowed_values');
+//}
 
     $language = \Drupal::languageManager()->getLanguages();
 
@@ -98,17 +98,26 @@ if (array_key_exists($fieldName, $fields)) {
     '#tags' => TRUE,    
    
 ];
-      
+      $form['status'] = array(
+    '#type' => 'entity_autocomplete',
+    '#title' => t('Sail Status'),
+    '#target_type' => 'taxonomy_term',
+    '#default_value' =>(isset($record['status'])) ? $record['status'] : '',
+    '#selection_settings' => [
+        'include_anonymous' => FALSE,
+        'target_bundles' => array('sail_'),
+    ],
+);
 
 
-        $form['status'] = [
-          '#type' => 'select',
-          '#required' => true,
-          '#title' => $this
-            ->t('Select Status'),
-          '#default_value' =>(isset($record['status'])) ? $record['status'] : '',
-          '#options' => $allowedValues,
-        ];
+//        $form['status'] = [
+//          '#type' => 'select',
+//          '#required' => true,
+//          '#title' => $this
+//            ->t('Select Status'),
+//          '#default_value' =>(isset($record['status'])) ? $record['status'] : '',
+//          '#options' => $allowedValues,
+//        ];
         
 	
          
@@ -206,8 +215,8 @@ if (array_key_exists($fieldName, $fields)) {
         $eid = (isset($field['id'])) ?  $field['eid'] : '';
          $tz = date_default_timezone_get();
          $tzs = new TimezoneService();
-        $starttime = $tzs->utcToLocal($field['start'], $tz);
-        $endtime = $tzs->utcToLocal($field['end'], $tz);
+        $starttime = $tzs->utcToLocal($field['end'], $tz);
+        $endtime = $tzs->utcToLocal($field['end'], $tz,'Y-m-d\TH:i:s',  '+29 minutes');
         $scontroller = \Drupal::entityTypeManager()->getStorage('sail');
        if($sid){
            $saildId = $sid;
@@ -223,6 +232,7 @@ if (array_key_exists($fieldName, $fields)) {
         $sail->dock->target_id = $field['dock'][0]['target_id'];
         $sail->operator->target_id = $field['operator'][0]['target_id'];
         $sail->field_codigo->value = $field['codigo'];
+        $sail->field_status->target_id = $field['status'];
         $sail->arrival_time->value = gmdate("Y-m-d\TH:i:s", strtotime($field['start']));
         $sail->field_departure_time->value = gmdate("Y-m-d\TH:i:s", strtotime($field['end']));
         $did = $field['dock'][0]['target_id'];

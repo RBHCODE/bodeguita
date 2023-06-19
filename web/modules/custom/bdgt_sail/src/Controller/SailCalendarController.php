@@ -83,6 +83,10 @@ class SailCalendarController extends ControllerBase {
 
   }
   
+  //editRecurringSailAjax
+    public function editRecurringSailAjax($cid=0, $eid=0) {
+        
+    }
    /**
    * {@inheritdoc}
    * update the given student
@@ -107,7 +111,7 @@ class SailCalendarController extends ControllerBase {
              $record['operator'] = $sail->operator->entity;
              $record['boat'] = $sail->boat->entity;
              $record['dock'] = $sail->dock->entity;
-             $record['status'] = $sail->field_sail_status->value;
+             $record['status'] = $sail->field_status->entity;
             $record['codigo'] = $sail->field_codigo->value;
            //   dump($sail->arrival_time->value); 
              $tz = date_default_timezone_get();

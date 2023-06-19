@@ -1,0 +1,11 @@
+recurring.add_form:
+  title: 'Add recurring'
+  route_name: entity.recurring.add_form
+  appears_on:
+    - entity.recurring.collection
+
+section.add_form:
+  title: 'Add Section'
+  route_name: entity.section.add_form
+  appears_on:
+    - entity.section.collection

@@ -1,0 +1,8 @@
+entity.recurring.settings:
+  path: 'admin/structure/recurring'
+  defaults:
+    _form: '\Drupal\bdgt_recurring\Form\RecurringSettingsForm'
+    _title: 'Recurring Sail'
+  requirements:
+    _permission: 'administer recurring'
+

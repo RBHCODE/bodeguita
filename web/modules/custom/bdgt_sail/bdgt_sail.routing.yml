@@ -18,11 +18,26 @@ bdgt_sail.edit_sail_ajax:
     _controller: '\Drupal\bdgt_sail\Controller\SailCalendarController::editSailAjax'
     _title: 'Edit Sail'
   requirements:
-    _permission: 'administer sail'    
+    _permission: 'administer sail'  
+    
+bdgt_sail.edit_recurringsail_ajax:
+  path: '/ajax/bdgt_sail/recurringsail/edit/{cid}/{eid}'
+  defaults:
+    _controller: '\Drupal\bdgt_sail\Controller\SailCalendarController::editRecurringSailAjax'
+    _title: 'Edit Sail'
+  requirements:
+    _permission: 'administer sail' 
 bdgt_sail.update_event:
   path: '/sail-calendar-view-event-update'
   defaults:
     _controller: '\Drupal\bdgt_sail\Controller\CalendarEventController::updateEvent'
   requirements:
+    _permission: 'access content'
+bdgt_sail.test:
+  path: '/test' 
+  defaults: 
+    _controller: '\Drupal\bdgt_sail\Controller\CalendarEventController::test' 
+    _title: 'Hello World'
+  requirements: 
     _permission: 'access content'
     

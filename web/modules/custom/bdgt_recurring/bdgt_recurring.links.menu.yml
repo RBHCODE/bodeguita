@@ -1,0 +1,11 @@
+entity.recurring.settings:
+  title: 'Recurring Sail'
+  description: 'Configure a Dock entity type.'
+  route_name:  entity.recurring.settings
+  parent: system.admin_structure
+entity.recurring.collection:
+  title: 'Recurring Sails'
+  description: 'List of recurrings.'
+  route_name: entity.recurring.collection
+  parent: system.admin_content
+
