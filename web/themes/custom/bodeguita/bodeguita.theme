@@ -57,10 +57,16 @@ $opsarray = json_decode($options, true);
  // override calendar option 
 if(isset($opsarray['plugins'])) unset($opsarray['plugins']);
 if(isset($opsarray['defaultDate'])) unset($opsarray['defaultDate']);
+// $opsarray['headerToolbar'] = [
+//          'left' => $opsarray['header']['left'],
+//          'center' => 'title',
+//        'right' => 'dayGridMonth,timeGridWeek,resourceTimeGridDay'
+//        ];
+
  $opsarray['headerToolbar'] = [
           'left' => $opsarray['header']['left'],
           'center' => 'title',
-        'right' => 'dayGridMonth,timeGridWeek,resourceTimeGridDay'
+        'right' => ''
         ];
  
 // $opsarray['headerToolbar'] = [
