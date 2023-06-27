@@ -121,7 +121,7 @@ function bdgt_sail_entity_presave(\Drupal\Core\Entity\EntityInterface $entity) {
 function bdgt_sail_entity_insert(Drupal\Core\Entity\EntityInterface $entity) {
      $current_uri = \Drupal::request()->getRequestUri();
    
-  if ($entity->getEntityTypeId() == 'node' && $entity->getType() == 'recurring_sail' && $current_uri == '/node/add/recurring_sail') {
+  if ($entity->getEntityTypeId() == 'node' && $entity->getType() == 'recurring_sail' ) {
       $scontroller = \Drupal::entityTypeManager()->getStorage('sail');
       $rows = $entity->get('field_departure_time_recurring')->getValue();
             foreach ($rows as $row){
@@ -149,16 +149,73 @@ function bdgt_sail_entity_insert(Drupal\Core\Entity\EntityInterface $entity) {
 /**
  * Implements hook_entity_update().
  */
-function drupalbook_examples_entity_update(Drupal\Core\Entity\EntityInterface $entity) {
-  if ($entity->getEntityTypeId() == 'node' && $entity->getType() == 'page') {
-    \Drupal::messenger()->addMessage('Page has been changed: ' . $entity->title->value);
+function bdgt_sail_entity_update(Drupal\Core\Entity\EntityInterface $entity) {
+    
+  if ($entity->getEntityTypeId() == 'node' && $entity->getType() == 'recurring_sail') {
+     $sids = \Drupal::entityQuery('sail')
+    ->condition('field_recurring', $entity->nid->value)      
+    ->sort('created', 'DESC')
+    ->execute();
+      $rows = $entity->get('field_departure_time_recurring')->getValue();
+      $existingDates = [];
+   foreach($rows as $row){
+        $existingDates[] = gmdate("Y-m-d\TH:i:s", $row['value']);
+   }
+     $controller = \Drupal::entityTypeManager()->getStorage('sail');
+       if(!empty($sids)){
+             $sails = $controller->loadMultiple($sids);
+             if(!empty($sails)){
+                 foreach ($sails as $sail){
+                     $ddate = $sail->field_departure_time->value;
+                     if(! in_array($ddate, $existingDates)){
+                         $sail->delete();
+                     }
+                 }
+             }
+       }
+    foreach($rows as $row){
+        $date =  gmdate("Y-m-d\TH:i:s", $row['value']);
+        $sids = \Drupal::entityQuery('sail')
+    ->condition('field_recurring', $entity->nid->value)  
+    ->condition('field_departure_time', $date)            
+    ->sort('created', 'DESC')
+    ->execute();
+       if(!empty($sids)){
+           $sid = reset($sids);
+          $sail = $controller->load($sid);
+       }else{
+            $node = [
+            'type'        => 'sail',
+            'label'       => "Dynamic sail from {$entity->title->value}",
+          ];
+            $sail = $controller->create($node);
+            $randomNum=substr(str_shuffle("0123456789abcdefghijklmnopqrstvwxyzABCDEFGHIJKLMNOPQRSTVWXYZ"), 0, 10);
+            $sail->field_codigo->value = $randomNum;
+       }
+       
+        $sail->boat->target_id =  $entity->field_boat->target_id;
+        $sail->dock->target_id =  $entity->field_dock->target_id;
+        $sail->operator->target_id =  $entity->field_operator->target_id;
+        $sail->field_status->target_id =  $entity->field_status->target_id;
+       
+        $sail->arrival_time->value = gmdate("Y-m-d\TH:i:s", $row['value']);
+        $sail->field_departure_time->value = gmdate("Y-m-d\TH:i:s", $row['value']);
+        $sail->field_recurring->target_id = $entity->nid->value;       
+        $sail->save();
+       
+       
+   }   
   }
+  
+ 
 }
 
 function bdgt_sail_form_alter(&$form, \Drupal\Core\Form\FormStateInterface &$form_state, $form_id ){
     
+     $current_uri = \Drupal::request()->getRequestUri();
+
    if($form_id == 'node_recurring_sail_form'){
-  $current_uri = \Drupal::request()->getRequestUri();
+ 
 
   if($current_uri != '/node/add/recurring_sail'){
         $form['#attached']['library'][] = 'core/drupal.dialog.ajax';
@@ -171,7 +228,7 @@ function bdgt_sail_form_alter(&$form, \Drupal\Core\Form\FormStateInterface &$for
           'use-ajax',
         ],
       ],
-	  '#ajax' => ['callback' => 'adUpdateSailData'] ,
+	  '#ajax' => ['callback' => 'updateSailData'] ,
       '#value' => 'Save' ,
     ];
         
@@ -180,6 +237,76 @@ function bdgt_sail_form_alter(&$form, \Drupal\Core\Form\FormStateInterface &$for
   }
    //   $form['actions']['submit']['#submit'] = array('adUpdateSailData');
    }
+   
+    if($form_id == 'node_recurring_sail_edit_form'){
+        
+
+     if (str_contains($current_uri, 'drupal_modal')) {
+  
+
+        $form['actions']['submit'] = [
+      '#type' => 'submit',
+      '#button_type' => 'primary',
+	   '#attributes' => [
+        'class' => [
+          "use-ajax $current_uri",
+        ],
+      ],
+	  '#ajax' => ['callback' => 'updateSailData'] ,
+      '#value' => 'Save' ,
+    ];
+        
+         $form['#prefix'] = '<div class="form-div-edit" id="form-div-edit">';
+	 $form['#suffix'] = '</div>';
+    }
+    }
+}
+
+function updateSailData(array $form, FormStateInterface $form_state){
+     $response = new AjaxResponse();
+             
+     $nid = $form_state->getformObject()->getEntity()->id();
+     if ($form_state->hasAnyErrors()) {
+      $response->addCommand(new ReplaceCommand('#form-div-edit', $form));
+    }else{
+     $fvalues = $form_state->getValues();
+      $tz = new TimezoneService();
+      $scontroller = \Drupal::entityTypeManager()->getStorage('sail');
+      if($nid){
+           $recuringsail = Node::load($nid);
+      }else{
+      $recuringsail = Node::create([
+        'type'        => 'recurring_sail',
+        'title'       => $fvalues['title'][0]['value'],
+      ]);
+      }
+   //   $svalue = [];
+     $recalues[0]  = $fvalues['field_departure_time_recurring'][0];
+      $boatid = $fvalues['field_boat'][0]['target_id'];
+      $dockid = $fvalues['field_dock'][0]['target_id'];
+      $statusid = $fvalues['field_status'][0]['target_id'];
+      $operatorid = $fvalues['field_operator'][0]['target_id'];
+      
+    //    $response->addCommand(new OpenModalDialogCommand("Success!",'<pre>' .print_r($nid, true) . '</pre>', ['width' => 800]));
+  // return $response;
+    $values = _generateRecurValues($recalues);        
+    $rows =  smart_date_recur_generate_rows($values, 'node', 'recurring_sail', 'field_departure_time_recurring', 1);
+    $recuringsail->set('field_departure_time_recurring', $rows);
+    $recuringsail->field_boat->target_id = $boatid;
+    $recuringsail->field_dock->target_id = $dockid;
+    $recuringsail->field_operator->target_id = $operatorid;
+    $recuringsail->field_status->target_id = $statusid;
+    $recuringsail->save();
+      
+
+    $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('html', 'sailCreateEvent',array( 'hello')));
+     $response->addCommand(new OpenModalDialogCommand("Success!", 'The Recurring Sail has been updated.', ['width' => 800]));
+   
+    }
+    
+     return $response;
+    
+
 }
 
 function adUpdateSailData(array $form, FormStateInterface $form_state){
@@ -202,8 +329,8 @@ function adUpdateSailData(array $form, FormStateInterface $form_state){
       $statusid = $fvalues['field_status'][0]['target_id'];
       $operatorid = $fvalues['field_operator'][0]['target_id'];
       
-      //  $response->addCommand(new OpenModalDialogCommand("Success!",print_r($fvalues['status'], true), ['width' => 800]));
- //  return $response;
+        $response->addCommand(new OpenModalDialogCommand("Success!",'<pre>' .print_r($fvalues, true) . '</pre>', ['width' => 800]));
+   return $response;
     $values = _generateRecurValues($recalues);        
     $rows =  smart_date_recur_generate_rows($values, 'node', 'recurring_sail', 'field_departure_time_recurring', 1);
     $recuringsail->set('field_departure_time_recurring', $rows);
@@ -214,34 +341,35 @@ function adUpdateSailData(array $form, FormStateInterface $form_state){
     $recuringsail->save();
       
       //creating sails
-      foreach ($rows as $row){
-          $node = [
-            'type'        => 'sail',
-            'label'       => "Dynamic sail from {$fvalues['title'][0]['value']}",
-          ];
-        $randomNum=substr(str_shuffle("0123456789abcdefghijklmnopqrstvwxyzABCDEFGHIJKLMNOPQRSTVWXYZ"), 0, 10);
-        $sail = $scontroller->create($node);
-        $sail->boat->target_id = $boatid;
-        $sail->dock->target_id = $dockid;
-        $sail->operator->target_id = $operatorid;
-        $sail->field_status->target_id = $statusid;
-        $sail->field_codigo->value = $randomNum;
-        $sail->arrival_time->value = gmdate("Y-m-d\TH:i:s", $row['value']);
-        $sail->field_departure_time->value = gmdate("Y-m-d\TH:i:s",$row['end_value']);
-        $sail->field_recurring->target_id = $recuringsail->nid->value;
-        $wait_time = $sail->dock->entity->section->entity->wait_time->value;
-        $sail->save();
-        $val['eid'] = $sail->id->value;
-        $val['id'] = '';
-        $resourse = [$dockid];
-	$title = theme_sail_title($sail);
-        $des = theme_sail_des($sail, $val);
-        $starttime = date("Y-m-d\TH:i:s", $row['value']);
-        $endtimestamp = $row['value'] + ($wait_time * 60);
-        $endtime = date("Y-m-d\TH:i:s",$endtimestamp);
-        $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('html', 'sailCreateEvent',array( $title, $starttime,$endtime,$des,$resourse)));
-      }
-     $response->addCommand(new OpenModalDialogCommand("Success!", 'The Sail has been updated.', ['width' => 800]));
+//      foreach ($rows as $row){
+//          $node = [
+//            'type'        => 'sail',
+//            'label'       => "Dynamic sail from {$fvalues['title'][0]['value']}",
+//          ];
+//        $randomNum=substr(str_shuffle("0123456789abcdefghijklmnopqrstvwxyzABCDEFGHIJKLMNOPQRSTVWXYZ"), 0, 10);
+//        $sail = $scontroller->create($node);
+//        $sail->boat->target_id = $boatid;
+//        $sail->dock->target_id = $dockid;
+//        $sail->operator->target_id = $operatorid;
+//        $sail->field_status->target_id = $statusid;
+//        $sail->field_codigo->value = $randomNum;
+//        $sail->arrival_time->value = gmdate("Y-m-d\TH:i:s", $row['value']);
+//        $sail->field_departure_time->value = gmdate("Y-m-d\TH:i:s",$row['end_value']);
+//        $sail->field_recurring->target_id = $recuringsail->nid->value;
+//        $wait_time = $sail->dock->entity->section->entity->wait_time->value;
+//        $sail->save();
+//        $val['eid'] = $sail->id->value;
+//        $val['id'] = '';
+//        $resourse = [$dockid];
+//	$title = theme_sail_title($sail);
+//        $des = theme_sail_des($sail, $val);
+//        $starttime = date("Y-m-d\TH:i:s", $row['value']);
+//        $endtimestamp = $row['value'] + ($wait_time * 60);
+//        $endtime = date("Y-m-d\TH:i:s",$endtimestamp);
+//        
+//      }
+    $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('html', 'sailCreateEvent',array( 'hello')));
+    $response->addCommand(new OpenModalDialogCommand("Success!", 'The Sail has been updated.', ['width' => 800]));
     $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('html', 'sailTestEvent',array($fvalues, $rows)));
     }
     
@@ -317,7 +445,7 @@ function bdgt_sail_user_predelete(UserInterface $account) {
 
 function theme_sail_des($sail, $val){
      $boat = $sail->boat->title;
-     $sid = $val['eid'];
+     $sid =  $sail->id->value;
     $operator = $sail->operator->entity->label->value;
     $did = $sail->dock->entity->id->value;
     $codigo = $sail->field_codigo->value;  
@@ -338,7 +466,7 @@ function theme_sail_des($sail, $val){
     $twigFilePath = drupal_get_path('module', 'bdgt_sail') . '/templates/sails-calendar.html.twig';
     $twigService = \Drupal::service('twig');
     $template = $twigService->loadTemplate($twigFilePath);
-    $markup = $template->render(['boat'=>$boat, 'boat_photo_uri'=>$styled_image_url,'operator'=> $operator,'code'=> 'Codigo: '.$codigo, 'dock'=>$dock, 'tslot'=>$tslot, 'capacity'=>$capcity, 'sid'=>$sid, 'eid'=>$val['id'] ]);
+    $markup = $template->render(['boat'=>$boat, 'boat_photo_uri'=>$styled_image_url,'operator'=> $operator,'code'=> 'Codigo: '.$codigo, 'dock'=>$dock, 'tslot'=>$tslot, 'capacity'=>$capcity, 'sid'=>$sail, 'eid'=>$sid ]);
     return $markup;
 }
 
@@ -346,6 +474,7 @@ function theme_sail_title($sail){
     $codigo = $sail->field_codigo->value;  
     $dock = $sail->dock->entity->label->value; 
     $sail_status = $sail->field_status->target_id;
+    
      $status = '<i class="bi bi-alarm-fill text-warning"></i>';
     switch ($sail_status){
         case 6:

@@ -19,7 +19,7 @@ and open the template in the editor.
          background-color: #DCDDDF;
  }
  
- .fc-col-header-cell{
+ .fc-col-header-cell, .fc-col-header-cell-cushion{
       background-color: #2EBCB2;
       color: #fff;
  }
@@ -140,7 +140,7 @@ and open the template in the editor.
  }
  
  .filter-box-item{
-     min-height: 150px;
+   
      flex: 1;
     
  }
@@ -173,3 +173,270 @@ and open the template in the editor.
  .field--name-field-departure-time-recurring .field-add-more-submit{
      display: none;
  }
+ 
+ .sailEditButton{
+     margin-left: 20px;
+     display: inline-block;
+ }
+ 
+ .middle_wrapper_filter{
+     flex: 3;
+ }
+ 
+  .right_wrapper_filter{
+     flex: 3;
+ }
+ 
+ .filter-left{
+     flex: 2;
+ }
+ 
+ .flex-1{
+     flex: 1;
+ }
+ 
+ .filter-box-item .option-box .calendario p {
+    color: #2EBCB2;
+    margin-left: 10px;
+    font-weight: 700;
+}
+.filter-box-item .option-box {
+    padding: 10px 21px;
+}
+.filter-box-item .option-box .calendario-border {
+    border-bottom: 1px solid #6c6d6d;
+}
+.right_wrapper_filter .option-box-canter-top {
+    display: flex;
+}
+.right_wrapper_filter .option-box-canter-top .canter-top-empty {
+    flex: 6;
+}
+.right_wrapper_filter .option-box-canter-top .option-box  {
+    flex: 2;
+}
+.right_wrapper_filter .option-box {
+    margin-bottom: 10px;
+    height: fit-content;
+}
+
+.col-wrapper .option-box .calendario .img {
+    background-image: url(../images/calendar.svg);
+    width: 25px;
+    background-repeat: no-repeat;
+}
+.filter-box-item .option-box .circle {
+    
+  
+    text-align: center;
+    
+    margin-top: -65px;
+}
+
+.filter-box-item .option-box p {
+    text-align: center;
+    padding-top: 10px;
+}
+.col-wrapper .option-box .flags .img {
+    background-image: url(../images/flags.svg);
+    height: 40px;
+    background-repeat: no-repeat;
+  background-position: center;
+  margin: auto;
+}
+.col-wrapper .option-box .flags p {
+    padding-top: 0;
+    margin-bottom: 0;
+}
+.right_wrapper_filter .corpoturismo h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+.right_wrapper_filter .option-box-frist {
+    margin-bottom: 66px;
+}
+.option-box .corpoturismo-middle{
+    flex: 2;
+}
+ .bgcal {
+    background-image: url(../images/calendar.svg);
+    height: 25px;
+    background-repeat: no-repeat;
+    width: 25px;
+   
+}
+.col-wrapper .corpoturismo-middle h4 {
+    font-size: 20px;
+    margin-bottom: 0;
+}
+.col-wrapper .corpoturismo-middle p {
+    font-size: 10px;
+    margin-bottom: 0;
+    padding: 0;
+}
+.col-wrapper .corpoturismo-middle h4 {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+.col-wrapper .corpoturismo-middle h4 a {
+    text-decoration: none;
+}
+.col-wrapper .filter-box-item .one {
+    border-right: 1px solid rgb(196, 192, 192);
+}
+.col-wrapper .filter-left .option-box {
+    padding: 30px;
+}
+.col-wrapper .filter-left .option-box .calendario-one {
+    margin-bottom: 8px;
+}
+.col-wrapper .filter-left .option-box .calendario-tow {
+    padding-top: 9px;
+}
+
+#form-div-filter .form-type-entity-autocomplete{
+    background: url(../images/operador.svg) left center no-repeat;
+    padding-left: 50px;
+    background-size: 30px;
+    padding-right: 10px;
+    background-position-x: 0.5rem;
+}
+
+#form-div-filter .form-type-entity-autocomplete.js-form-item-filter-boat{
+     background: url(../images/embarcacion.svg) left center no-repeat;
+}
+
+
+
+#user_sail_menu li a{
+    display: inline-block;
+    background: url(../images/calendar.svg) left center no-repeat;
+    padding-left: 40px;
+    color: #2EBCB2;
+    font-weight: 700;
+}
+
+#user_sail_menu li a#user_sail_menu_stats{
+   
+    background: url(../images/estad.svg) left center no-repeat;
+   
+}
+
+#user_sail_menu li a#user_sail_menu_calendar:hover{
+      background: url(../images/icon/clander-yellow.svg) left center no-repeat;
+}
+
+#user_sail_menu li a#user_sail_menu_stats:hover{
+   
+    background: url(../images/yellow/estad-yellow.svg) left center no-repeat;
+   
+}
+
+#user_sail_menu li a#user_sail_menu_conf:hover{
+   
+    background: url(../images/yellow/setting-yellow.svg) left center no-repeat;
+   
+}
+
+.CalendarViewOptions.list-group-flush > .list-group-item {
+    border-width: 0  var(--bs-list-group-border-width) 0;
+}
+
+.CalendarViewOptions.list-group-flush > .list-group-item:last-child {
+    border-right-width: 0;
+}
+
+.CalendarViewOptions.list-group-flush > .list-group-item:first-child {
+    border-left-width: 0;
+}
+
+.CalendarViewOptions{
+    width: 100%;
+    text-align: center;
+}
+.CalendarViewOptions a{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.CalendarViewOptions .list-group-item{
+    padding: 0;
+}
+
+.CalendarViewOptions a h5{
+    color: #655D63;
+    margin-bottom: 0;
+}
+.fc-daygrid-day{
+    background:  #DCDDDF;
+}
+.fc-timeGridWeek-button,.fc-dayGridMonth-button, .fc-resourceTimeGridDay-button{
+    visibility: hidden;
+    height: 1px;
+}
+
+#user_sail_menu li a#user_sail_menu_conf{
+     background: url(../images/configuracion.svg) left center no-repeat;
+}
+
+.option-box a#addsailmenu, .option-box a#addrecsailmenu{
+     display: inline-block;
+    background: url(../images/crear.svg) left center no-repeat;
+    padding-left: 40px;
+    text-align: start;
+    background-size: 17px;
+    background-position-x: 1rem;
+}
+
+.option-box a#addsailmenu:hover, .option-box a#addrecsailmenu:hover{
+       background: url(../images/yellow/crear-yellow.svg) left center no-repeat;
+       background-size: 17px;
+       background-position-x: 1rem;
+}
+.option-box a#addsailmenu{
+    border-right: 1px solid #ddd;
+}
+
+.option-box a:hover{
+    text-decoration: none;
+}
+
+.ui-dialog{
+    background: #F6F6F6;
+   
+}
+
+#CalendarViewOptions .list-group-item:hover .bgcal{
+      background-image: url(../images/icon/clander-yellow.svg);
+}
+
+.ui-dialog .button.btn-sail-dialog{
+    background: #F5B600;
+    color: #fff;
+    padding: 0.75rem 4rem;
+}
+
+.ui-dialog  label{
+    color: #2EBCB2;
+}
+
+.ui-dialog .ui-dialog-titlebar.ui-widget-header{
+    background: none;
+    color: #2EBCB2;
+    border: none;
+    text-align: center;
+  
+    
+}
+
+.ui-dialog  .ui-dialog-title{
+         border-bottom: 3px solid #F5B600;
+    padding: 20px;
+    font-size: 25px;
+}
+
+.ui-dialog{
+    top: 150px !important;
+}

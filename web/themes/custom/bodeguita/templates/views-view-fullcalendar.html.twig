@@ -20,32 +20,90 @@
 #}
 {%
   set classes = [
-    options.classes
+    options.classes , 'filter_box'
   ]
 %}
 
-<div class="filter_box pt-2">
-    <div class="filter_wrapper">
-        <div class="col-wrapper d-flex">
-            <div class="filter-left filter-box-item p-2"><div class="option-box placeholder"></div></div>
-            <div class="filter-middle filter-box-item p-2"><div class="option-box placeholder"></div></div>
-            <div class="filter-right filter-box-item p-2">
-                <div class="option-box d-flex">
-                    
-                        <a href="/ajax/bdgt_sail/sail/edit/0/0" class="use-ajax " >Add New Sail</a>
-                        <a href="/node/add/recurring_sail" class="use-ajax" data-dialog-options="{&quot;width&quot;:600}"  data-dialog-type="modal">
-                        Create Recurring Sails
-                      </a>
+<div class="filter_box header_filter pt-2">
+    <div class="filter_wrapper ps-4 pe-4">
+        <div class="col-wrapper pt-5 d-flex">
+            
+          {# first column#}
+            <div class="filter-left filter-box-item p-2 mb-3">
+                <div class="option-box ">
+                    <div class="circle">
+                <img  class="rounded-circle" src="{{ user_profile}}"  />
                 </div>
-                     
+                 <p>{{ user.name.value }}</p>
+                
+               <ul id="user_sail_menu" class="list-group list-group-flush">
+                <li class="list-group-item"><a id="user_sail_menu_calendar" href="/sails-calendar" >Calendario de zarpes</a></li>
+                <li class="list-group-item"><a id="user_sail_menu_stats" href="#" >Estadisticas</a></li>
+                <li class="list-group-item"><a id="user_sail_menu_conf" href="#" >Configuracion</a></li>
+              </ul>
+               
+               
+                </div>
+                    
             </div>
+                 
+                {# Second  column#}  
+                 
+                <div class="middle_wrapper_filter flex-column d-flex p-2 ">
+                    <div class="flex-1"></div>
+                    <div class="flex-1"></div>
+                    <div class="flex-1 mb-3">
+                        <div class="option-box d-flex  flex-1">
+
+                            <ul id="CalendarViewOptions" class="list-group CalendarViewOptions list-group-horizontal d-flex list-group-flush">
+  <li class="list-group-item flex-1"><a id="optDay" href="#">
+                    <div class="bgcal"></div>
+                    <h5>Day</h5>
+                    <p>Visual on lista</p>
+                  </a></li>
+  <li class="list-group-item flex-1"><a id="optWeek" href="#">
+                    <div class="bgcal"></div>
+                    <h5>Week</h5>
+                    <p>Visual on lista</p>
+                  </a></li>
+  <li class="list-group-item flex-1"><a id="optMonth" href="#">
+                    <div class="bgcal"></div>
+                    <h5>Month</h5>
+                    <p>Visual on lista</p>
+                  </a></li>
+</ul>
+                    </div>
+                    </div>
+                </div>
+                 
+                 
+                 
+                   {# Second  column#}  
+             <div class="right_wrapper_filter flex-column d-flex">
+                <div class="filter-right filter-box-item p-2 flex-1 d-flex">
+                   
+                    <div class="option-box d-flex  flex-1">
+
+                            <a id="addsailmenu" href="/ajax/bdgt_sail/sail/edit/0/0" class="use-ajax  " data-dialog-options="{&quot;width&quot;:500}"  data-dialog-type="modal">Add New Sail</a>
+                            <a id="addrecsailmenu" href="/node/add/recurring_sail" class="use-ajax" data-dialog-options="{&quot;width&quot;:500}"  data-dialog-type="modal">
+                            Create Recurring Sails
+                          </a>
+                    </div>
+
+                </div>
+                <div class="filter-middle flex-1 filter-box-item p-2"><div class=" ">
+                 {{ sail_filter_form }} 
+                  </div></div>
+               
+                </div>
         </div>
     </div>
     
 </div>
 
 <div{{ attributes.addClass(classes) }}>
-    
+   
+        <div class="option-box back">
   <div class="js-drupal-fullcalendar" calendar-view-index="{{ view_index }}" calendar-view-name="{{ view_id }}" calendar-display="{{ display_id }}"></div>
   <div class="bottom-buttons fc-button-group">
     {% if showAddEvent %}
@@ -61,4 +119,7 @@
     </div>
     {% endif %}
   </div>
+  
+    
+    </div>
 </div>

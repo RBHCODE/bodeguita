@@ -1,0 +1,168 @@
+{#
+/**
+ * Default theme implementation for Views to output a Fullcalendar View.
+ *
+ * Available variables:
+ * - options: View plugin style options:
+ *   - classes: CSS classes.
+ *   - defaultDate: Default date of the calendar
+ *   - start: Field name of start date
+ *   - end: Field name of end date
+ *   - languageSelector: Flag for the language dropdown box
+ * - view_index: View index
+ * - showAddEvent: Show add event button
+ * - entity_id: The Entity type machine name
+ *
+ * @see template_preprocess_views_view_fullcalendar()
+ *
+ * @ingroup themeable
+ */
+#}
+{%
+  set classes = [
+    options.classes , 'filter_box'
+  ]
+%}
+<button id="testfilter"></button>
+<div class="filter_box">
+    <div class="filter_wrapper filter_wrapper_padding">
+        <div class="col-wrapper d-flex">
+            <div class="filter-left filter-box-item m-0 ">
+              
+              <div class="option-box ">
+                <div class="circle">
+                  <img src="" alt="">
+                </div>
+                <p>Namber ususrio</p>
+                <div class="calendario calendario-one calendario-border d-flex">
+                  <div class="img"></div>
+                  <p>Calendario </br> de zarpes</p>
+                </div>
+
+                <div class="calendario calendario-tow calendario-border d-flex">
+                  <div class="img"></div>
+                  <p>Estadisticas</p>
+                </div>
+
+                <div class="calendario calendario-tow d-flex">
+                  <div class="img"></div>
+                  <div></div>
+                  <p>Configuracion</p>
+                </div>
+              </div>
+            </div>
+
+
+
+            <div class="right_wrapper_filter filter-box-item ">
+              <div class="option-box-canter-top">
+                <div class="canter-top-empty"></div>
+                <div class="option-box  p-1 ">
+                  <a href="#">
+                  <div class="flags">
+                    <div class="img"></div>
+                    <p>Bandera</p>
+                  </div>
+                  </a>
+                </div>
+              </div>
+              <div class="corpoturismo">
+                  <h3>Corpoturismo</h3>
+                  <a href="#">Aforo:#####</a>
+              </div>
+              <div class="option-box d-flex">
+                <div class="corpoturismo-middle one">
+                  <a href="#">
+                    <div class="img"></div>
+                    <h4>Dia</h4>
+                    <p>Zarpos dlorios</p>
+                  </a>
+                </div>
+                <div class="corpoturismo-middle one">
+                  <a href="#">
+                    <div class="img"></div>
+                    <h4>Semana</h4>
+                    <p>Zarpos somonalos</p>
+                  </a>
+                </div>
+                <div class="corpoturismo-middle">
+                  <a href="#">
+                    <div class="img"></div>
+                    <h4>Mes</h4>
+                    <p>Zarpos monsuolos</p>
+                  </a>
+                </div>
+              </div>
+              
+              <div class="option-box d-flex">
+                <div class="corpoturismo-middle one">
+                  <a href="#">
+                    <div class="img"></div>
+                    <h4>Lista</h4>
+                    <p>Visual on lista</p>
+                  </a>
+                </div>
+                <div class="corpoturismo-middle one">
+                  <a href="#">
+                    <div class="img"></div>
+                    <h4>Grilla</h4>
+                    <p>Visual Grilla</p>
+                  </a>
+                </div>
+                <div class="corpoturismo-middle">
+                  <a href="#">
+                    <div class="img"></div>
+                    <h4>pantalla</h4>
+                    <p>Visual pantolla</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+
+
+
+             <div class="right_wrapper_filter flex-column d-flex">
+                <div class="filter-right filter-box-item d-flex">
+                    <div class="option-box option-box-frist d-flex flex-1">
+                            <a href="/ajax/bdgt_sail/sail/edit/0/0" class="use-ajax  " data-dialog-options="{&quot;width&quot;:600}"  data-dialog-type="modal">Add New Sail</a>
+                            <a href="/node/add/recurring_sail" class="use-ajax" data-dialog-options="{&quot;width&quot;:600}"  data-dialog-type="modal">
+                            Create Recurring Sails
+                          </a>
+                    </div>
+
+                </div>
+                <div class="filter-middle filter-box-item ">
+                  <div class=" ">
+                    {{ sail_filter_form }} 
+                  </div>
+                </div>
+               
+                </div>
+        </div>
+    </div>
+    
+</div>
+
+<div{{ attributes.addClass(classes) }}>
+   
+        <div class="option-box back">
+  <div class="js-drupal-fullcalendar" calendar-view-index="{{ view_index }}" calendar-view-name="{{ view_id }}" calendar-display="{{ display_id }}"></div>
+  <div class="bottom-buttons fc-button-group">
+    {% if showAddEvent %}
+    <div class="fullcalendar-bottom-btn add-event-btn">
+        <a id="calendar-add-event"  href="fullcalendar-view-event-add?entity={{ entity_id }}&bundle={{ options.bundle_type }}&start_field={{ options.start }}&end_field={{ options.end }}&destination={{ path('<current>') }}" class="use-ajax" data-dialog-type="dialog" data-dialog-renderer="off_canvas" 
+   data-dialog-options="{&quot;width&quot;:400}">{{ 'Add event'|t }}</a>
+    </div>
+    {% endif %}
+    {% if options.languageSelector == 1 %}
+    <div class="fullcalendar-bottom-btn locale-selector">
+      <label for="locale-selector">{{ 'Select Language:'|t }}</label>
+      <select id='locale-selector-{{ view_index }}' calendar-view-index="{{ view_index }}"></select>
+    </div>
+    {% endif %}
+  </div>
+  
+    
+    </div>
+</div>

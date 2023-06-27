@@ -1,0 +1,299 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : Jun 2, 2023, 2:14:24 AM 2EBCB2
+    Author     : ceo
+*/
+
+ .fc-time-grid .fc-slats td, .fc .fc-timegrid-slot{
+     height: 5em !important;
+ }
+ .fc .fc-theme-standard td, .fc .fc-theme-standard th, .fc td, .fc th{
+     border: 5px solid #fff;
+ }
+ 
+ .fc .fc-timegrid-col, .fc .fc-timegrid-col.fc-day-today{
+         background-color: #DCDDDF;
+ }
+ 
+ .fc-col-header-cell{
+      background-color: #2EBCB2;
+      color: #fff;
+ }
+.fc .fc-timegrid-axis-frame{
+     justify-content: center;
+ }
+ 
+ .fc .fc-timegrid-col.fc-timegrid-axis, .fc-timegrid-axis-frame {
+     background: #fff;
+     color: #E63F3F;
+     font-weight: 600;
+ }
+ .sailcellwrap{
+     padding: 2px;
+     box-sizing: border-box;
+ }
+ 
+ .fc-timegrid-slot-label{
+       color: #E63F3F;
+     font-weight: 600;
+ }
+ .sail-cell-item.sail_code{
+     color: #CECC2A;
+     font-size: .8rem;
+     text-align: right;  
+
+ }
+ .sail-cell-item.sail_boat{
+     color: #655D63;
+     
+ }
+  .sail-cell-item.sail_operator span{
+     color: #655D63;
+     flex: 1;
+     color: #CECC2A;
+     font-size: .8rem;
+ }
+ 
+ .sail-cell-item.sail_operator{
+     display: flex;
+     justify-content: flex-end;
+   
+ }
+ .sail-cell-item.sail_operator .bi{
+     font-size: 1.2rem;
+ }
+ .sail_boat h5{
+     font-size:1.3rem;
+     margin-bottom: 0;
+ }
+ 
+ .fc .fc-event{
+     border: 1px solid #ccc;
+ }
+ .color-back{
+     background: rgb(25, 186, 178) ;
+ }
+ .color-text{
+     color:  rgb(25, 186, 178) ;
+ }
+ 
+ .boat-info-right{
+     text-align: right;
+ }
+ 
+ .dialogright, .boat-info-right,.time-info-right  {
+     flex: 1;
+ }
+ .dialogwrap .dock-label{
+     font-size: 2.5rem;
+     color: #fff;
+     font-weight: 600;
+     border-radius: 5px;
+     padding: 0px 5px 0px 5px;
+     
+     
+ }
+ 
+ .dialogwrap .time-wrapper{
+     font-size: 1.5rem;
+     padding-left: 10px;
+ }
+ .dialogwrap .boat-info-left h4{
+     color: #655D63;
+ }
+ .dialogwrap .sail-time{
+     border: 1px solid #ddd;
+     border-radius: 5px;
+     padding: 0.7rem;
+     color: #E63F3F;
+     font-weight: 600;
+ }
+ .sail-button-wrapper{
+     flex: 1;
+ }
+ .boat-capacity{
+     flex: 1;
+ }
+ .sail-button-wrapper a{
+     display: block;
+     padding-left: 10px;
+     padding-right: 10px;
+ }
+ .form-required::after {
+      background-image: url(../images/required.svg);
+ }
+ 
+ .filter_wrapper_padding{
+     background: #F6F6F6;
+     padding: 70px 50px 30px 50px;
+ }
+ 
+ .filter_box{
+     border: 1px solid #ddd;
+     margin: 20px 0;
+     padding-left: 0;
+     padding-right: 0;
+     border-radius: 5px;
+ }
+ 
+ .filter-box-item {
+    flex: 1;
+    margin-left: 15px;
+}
+ 
+ .option-box{
+     background: #fff;
+     border-radius: 5px;
+     padding: 10px;
+     box-shadow: 0 1px 2px 0 rgba(48, 48, 48, .30), 0 1px 3px 1px rgba(48, 48, 48, .15);
+ }
+ 
+ .option-box a{
+     flex: 1;
+     text-align: center;
+ }
+ 
+ .filter-box-item .option-box.placeholder{
+     min-height: 120px;
+     width: 100%;
+ }
+ 
+ .node-recurring-sail-edit-form .layout-region--node-main{
+     min-width: 100% !important;
+ }
+ 
+  .node-recurring-sail-edit-form  .layout-region--node-secondary{
+     display: none !important;
+ }
+ 
+ .field--name-field-departure-time-recurring .field-add-more-submit{
+     display: none;
+ }
+ 
+ .sailEditButton{
+     margin-left: 20px;
+     display: inline-block;
+ }
+ 
+ .right_wrapper_filter{
+     flex: 6;
+ }
+ 
+ .filter-left{
+     flex: 2;
+ }
+ 
+ .flex-1{
+     flex: 1;
+ }
+ 
+ 
+ .filter-box-item .option-box .calendario p {
+    color: #2EBCB2;
+    margin-left: 10px;
+    font-weight: 700;
+}
+.filter-box-item .option-box {
+    padding: 10px 21px;
+}
+.filter-box-item .option-box .calendario-border {
+    border-bottom: 1px solid #6c6d6d;
+}
+.right_wrapper_filter .option-box-canter-top {
+    display: flex;
+}
+.right_wrapper_filter .option-box-canter-top .canter-top-empty {
+    flex: 6;
+}
+.right_wrapper_filter .option-box-canter-top .option-box  {
+    flex: 2;
+}
+.right_wrapper_filter .option-box {
+    margin-bottom: 10px;
+    height: fit-content;
+}
+
+.col-wrapper .option-box .calendario .img {
+    background-image: url(../images/calendar.svg);
+    width: 25px;
+    background-repeat: no-repeat;
+}
+.filter-box-item .option-box .circle {
+    background-color: rgb(81, 79, 79);
+    width: 50%;
+    height: 50%;
+    border-radius: 50%;
+    text-align: center;
+    margin: auto;
+    margin-top: -65px;
+}
+.filter-box-item .option-box .circle img{
+    width: 20px;
+    height: 70px;
+}
+.filter-box-item .option-box p {
+    text-align: center;
+    padding-top: 10px;
+}
+.col-wrapper .option-box .flags .img {
+    background-image: url(../images/flags.svg);
+    height: 40px;
+    background-repeat: no-repeat;
+  background-position: center;
+  margin: auto;
+}
+.col-wrapper .option-box .flags p {
+    padding-top: 0;
+    margin-bottom: 0;
+}
+.right_wrapper_filter .corpoturismo h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+.right_wrapper_filter .option-box-frist {
+    margin-bottom: 66px;
+}
+.option-box .corpoturismo-middle{
+    flex: 2;
+}
+.col-wrapper .corpoturismo-middle .img {
+    background-image: url(../images/calendar.svg);
+    height: 35px;
+    background-repeat: no-repeat;
+    margin-left: 50px;
+}
+.col-wrapper .corpoturismo-middle h4 {
+    font-size: 20px;
+    margin-bottom: 0;
+}
+.col-wrapper .corpoturismo-middle p {
+    font-size: 10px;
+    margin-bottom: 0;
+    padding: 0;
+}
+.col-wrapper .corpoturismo-middle h4 {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+.col-wrapper .corpoturismo-middle h4 a {
+    text-decoration: none;
+}
+.col-wrapper .filter-box-item .one {
+    border-right: 1px solid rgb(196, 192, 192);
+}
+.col-wrapper .filter-left .option-box {
+    padding: 30px;
+}
+.col-wrapper .filter-left .option-box .calendario-one {
+    margin-bottom: 8px;
+}
+.col-wrapper .filter-left .option-box .calendario-tow {
+    padding-top: 9px;
+}
+
+

@@ -17,7 +17,11 @@
    * Event render handler
    */
   function eventRender (info) {
-    //  console.log(info.event.title);
+     let vtype = info.view.type;
+    if(vtype == 'dayGridMonth'){
+         let titlem = info.event.extendedProps.titlem;
+     return   titlem;
+    }
       return { html: info.event.title}
 //    let viewIndex = parseInt(this.el.getAttribute("calendar-view-index"));
 //    let viewSettings = drupalSettings.fullCalendarView[viewIndex];
@@ -150,6 +154,7 @@
     let viewSettings = drupalSettings.fullCalendarView[viewIndex];
     let des = thisEvent.extendedProps.des;
     des.replace("EIDTEMP", info.event.id);
+    console.log(thisEvent.id);
     // Show the event detail in a pop up dialog.
     if (viewSettings.dialogWindow) {
       let dataDialogOptionsDetails = {};
@@ -187,8 +192,25 @@ var myAjaxObject = Drupal.ajax(ajaxSettings);
 myAjaxObject.execute();
                _frame.closeFrame();
             };
+            
+             const recurrlButtonListener = (_frame, evt) => {
+                const jsFrame = new JSFrame();
+                var element = $(evt.target);
+                let rid = element.attr('rid');
+              
+                var ajaxSettings = {
+  url: '/node/'+rid+'/edit',
+  dialogType: 'modal',
+  
+  dialog: { width: 400 , title:'Edit Recurring Sail'},
+};
+var myAjaxObject = Drupal.ajax(ajaxSettings);
+myAjaxObject.execute();
+               _frame.closeFrame();
+            };
       dialogs[dialogIndex] = jsFrame.create(dialogOptions);
-       dialogs[dialogIndex].on('.sailEditButton', 'click', htmlButtonListener);
+      dialogs[dialogIndex].on('.sailEditButton', 'click', htmlButtonListener);
+       dialogs[dialogIndex].on('.recSailEditButton', 'click', recurrlButtonListener);
       dialogs[dialogIndex].show();
       dialogIndex++;
       $('#sailedit5').on('click', function(){
@@ -315,6 +337,20 @@ return false;
 
     }
   }
+  
+   function sharifFormatDate(date) {
+    var d = new Date(date),
+        month = '' + (d.getMonth() + 1),
+        day = '' + d.getDate(),
+        year = d.getFullYear();
+
+    if (month.length < 2) 
+        month = '0' + month;
+    if (day.length < 2) 
+        day = '0' + day;
+
+    return [year, month, day].join('-');
+}
 
   function datesRender (info) {
     Drupal.attachBehaviors(info.el);
@@ -329,6 +365,21 @@ return false;
 //        $(info.el).find(".fc-slats .fc-time").after('<td class="fc-widget-content"></td>');
 //        $(info.el).find(".fc-slats .fc-time").after('<td class="fc-widget-content"></td>');
 //    }
+  }
+  
+  function myviewDisplay( element){
+    let currentdate =   sharifFormatDate(element.start);
+    $('#edit-filter-start-date').val(currentdate);
+    setSection();
+  }
+  
+  const setSection = () =>{
+      let sectionName = 'Muelle Alto';
+    let sectionId =  $('[name="section_id"]').val();
+    if(sectionId != 1){
+      sectionName = 'Muelle Bajo';
+    }
+    $('.fc-alto-button').html('<span class="section-name gray-900">'+sectionName+'</span>');
   }
   function datesDestroy (info) {
     Drupal.detachBehaviors(info.el);
@@ -386,7 +437,45 @@ function formatAMPM(date) {
       // Trigger Drupal behaviors when calendar events are destroyed.
   //    calendarOptions.datesDestroy = datesDestroy;
       calendarOptions.slotLabelFormat = myslotformat;
+      calendarOptions.datesSet = myviewDisplay;
       calendarOptions.slotLabelInterval = '00:30:00';
+      calendarOptions.eventSources = [
+
+    // your event source
+    {
+      url: '/sail-calendar-get-events', // use the `url` property
+    
+      method: 'POST',
+      extraParams: function() {
+            /*
+              Here we will grab the values of each of our filter input
+              These will then be sent to the server
+            */
+            return {
+                filter_boat: $('[name="boat_id"]').val(),
+                filter_operator: $('[name="operator_id"]').val(),
+            };
+        }// an option!
+    }
+
+    // any other sources...
+
+  ];
+  
+   calendarOptions.resources = {
+    url: '/sail-calendar-get-docks',
+    method: 'POST',
+    extraParams: function() {
+            /*
+              Here we will grab the values of each of our filter input
+              These will then be sent to the server
+            */
+            return {
+                filter_section: $('[name="section_id"]').val(),
+              
+            };
+        }// an option!
+  };
       // Language select element.
       var localeSelectorEl = document.getElementById('locale-selector-' + viewIndex);
       // Allow passing a default date via query string.
@@ -462,6 +551,9 @@ function formatAMPM(date) {
     
     $('.fc-timegrid-axis-frame').text('Hours');
     $('.fc-scrollgrid-sync-inner').prepend('<i class="bi bi-window-dock"></i>');
+    
+    // Set Section name 
+   
   }
   
   // document.ready event does not work with BigPipe.
@@ -476,6 +568,22 @@ function formatAMPM(date) {
       clearInterval(checkReadyState);
       // Build calendar objects.
       buildCalendars();
+      $('#optWeek').on('click', function(e){
+          e.preventDefault();
+          $('.fc-timeGridWeek-button').trigger('click');
+      });
+      
+      $('#optMonth').on('click', function(e){
+          e.preventDefault();
+          $('.fc-dayGridMonth-button').trigger('click');
+      });
+      
+      $('#optDay').on('click', function(e){
+          e.preventDefault();
+          $('.fc-resourceTimeGridDay-button').trigger('click');
+      })
+ 
+      
     }
   }, 100);
   
@@ -499,24 +607,35 @@ function formatAMPM(date) {
   
    $.fn.uploadToS3 = function(s,p,r,d) {
     // Your code here.
- //   console.log('hellos3');
+    console.log('hellos3');
    var event =  drupalSettings.calendar[0].getEventById( s );
    event.setProp('title', p); 
    event.setResources(r);
    event.setExtendedProp('des',d );
 
   };
+  
+     $.fn.refreshCalendar = function(b,o, s='') {
+    // Your code here.
+   $('[name="boat_id"]').val(b);
+   $('[name="operator_id"]').val(o);
+   if(s)  $('[name="section_id"]').val(s);
+   drupalSettings.calendar[0].refetchResources();
+  drupalSettings.calendar[0].refetchEvents();
+   setSection();
+  };
+  
+    $.fn.refreshDateCalendar = function(b,o,d) {
+    // Your code here.
+    console.log(d);
+   $('[name="boat_id"]').val(b);
+   $('[name="operator_id"]').val(o);
+   
+  drupalSettings.calendar[0].gotoDate(d);
+  };
 
 
-//function sailCreateEvent(){
-//      drupalSettings.calendar[0].addEvent({
-//        title: 'Boat 1',
-//        start: '2023-06-12T10:00:00',
-//        end: '2023-06-12T10:29:00',
-//        des: 'hello',
-//        resourceIds: [2],
-//            });
-//} sailTestEvent
+
    $.fn.sailTestEvent = function(values, sail) {
     // Your code here.
     
@@ -528,18 +647,25 @@ function formatAMPM(date) {
    
   };
   
-  $.fn.sailCreateEvent = function(title,start,end,des,r) {
+  $.fn.sailCreateEvent = function(s) {
     // Your code here.
     
-    console.log(start);
-    console.log(end);
-     drupalSettings.calendar[0].addEvent({
-        title: title,
-        start: start,
-         end: end,
-        des: des,
-        resourceIds:r,
-            });
+//    console.log(start);
+//    console.log(end);
+//     console.log(sid);
+//       var date = drupalSettings.calendar[0].getDate();
+//         console.log("The current date of the calendar is " + date.toISOString());
+//     drupalSettings.calendar[0].addEvent({
+//        id: sid,
+//        eid: sid,
+//        title: title,
+//        start: start,
+//         end: end,
+//        des: des,
+//        resourceIds:r,
+//            });
+
+ drupalSettings.calendar[0].refetchEvents();
             
           
    

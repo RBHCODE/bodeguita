@@ -14,7 +14,7 @@ use Drupal\Core\Ajax\AlertCommand;
 use Drupal\Core\Ajax\ReplaceCommand;
 use Drupal\Core\Ajax\OpenModalDialogCommand;
 use Drupal\Core\Form\FormState;
-use Drupal\fullcalendar_view\TimezoneService;
+use Drupal\bdgt_sail\TimezoneService;
 
 /**
  * Provides the form for edit students.
@@ -71,7 +71,7 @@ $entityType = 'sail';
      '#required' => true,
     '#target_type' => 'operator',
     '#title' => $this->t('Operator'),
-    '#description' => $this->t('Select an Operator.'),
+    '#placeholder' => $this->t('Type name of agency.'),
     '#default_value' =>(isset($record['operator'])) ? $record['operator'] : [],
     '#tags' => TRUE,    
    
@@ -82,6 +82,7 @@ $entityType = 'sail';
     '#target_type' => 'boat',
     '#required' => true,
     '#title' => $this->t('Boat'),
+    '#placeholder' => $this->t('Type name of boat.'),     
     '#description' => $this->t('Select a Boat.'),
     '#default_value' =>(isset($record['boat'])) ? $record['boat'] : [],
     '#tags' => TRUE,    
@@ -125,7 +126,7 @@ $entityType = 'sail';
           [
             '#type' => 'datetime',
             '#title' => $this->t("Arival Time"),
-            '#required' => true,
+            '#required' => false,
             //'#default_value' => $item['title'],
             '#date_date_element' => 'date', // hide date element 
             '#date_time_element' => 'time', // you can use text element here as well 
@@ -157,13 +158,13 @@ $entityType = 'sail';
       '#default_value' => (isset($record['codigo'])) ? $record['codigo'] : '',
     ];    
         
-        
-        $form['permanant'] = array(
-  '#type' => 'checkbox',
-  '#title' => $this
-    ->t('Permanant'),
-  '#default_value' => (isset($record['permanant'])) ? $record['permanant'] : '',
-);
+//        
+//        $form['permanant'] = array(
+//  '#type' => 'checkbox',
+//  '#title' => $this
+//    ->t('Permanant'),
+//  '#default_value' => (isset($record['permanant'])) ? $record['permanant'] : '',
+//);
 	
 	
     $form['actions']['#type'] = 'actions';
@@ -173,6 +174,7 @@ $entityType = 'sail';
 	   '#attributes' => [
         'class' => [
           'use-ajax',
+          'btn btn-sail-dialog',
         ],
       ],
 	  '#ajax' => ['callback' => '::adUpdateSailData'] ,
@@ -212,7 +214,7 @@ $entityType = 'sail';
 	
         $saildId ='';
         $sid = (isset($field['id'])) ? $field['id'] : 0;
-        $eid = (isset($field['id'])) ?  $field['eid'] : '';
+        $eid = (isset($field['eid'])) ?  $field['eid'] : '';
          $tz = date_default_timezone_get();
          $tzs = new TimezoneService();
         $starttime = $tzs->utcToLocal($field['end'], $tz);
@@ -251,11 +253,7 @@ $entityType = 'sail';
 //	   $response->addCommand(new \Drupal\Core\Ajax\AppendCommand('.result_message', $render_array));
 //	   $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('.pagination-link', 'removeClass', array('active')));
 //	   $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('.pagination-link:first', 'addClass', array('active')));
-      if($saildId){
-	 $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('html', 'uploadToS3',array($eid, $title, $resourse,$des)));
-      } else{
-           $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('html', 'sailCreateEvent',array( $title, $starttime,$endtime,$des,$resourse)));
-      }
+       $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('html', 'sailCreateEvent',array( $title)));
     }
 
     return $response;

@@ -40,4 +40,17 @@ bdgt_sail.test:
     _title: 'Hello World'
   requirements: 
     _permission: 'access content'
+bdgt_sail.update_calendar:
+  path: '/sail-calendar-get-events'
+  defaults:
+    _controller: '\Drupal\bdgt_sail\Controller\CalendarEventController::getEvents'
+  requirements:
+    _permission: 'access content'
+    
+bdgt_sail.get_sections:
+  path: '/sail-calendar-get-docks'
+  defaults:
+    _controller: '\Drupal\bdgt_sail\Controller\CalendarEventController::getDocks'
+  requirements:
+    _permission: 'access content'
     

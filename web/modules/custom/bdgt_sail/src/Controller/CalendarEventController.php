@@ -1,14 +1,16 @@
 <?php
 
 namespace Drupal\bdgt_sail\Controller;
-
+use Drupal\bdgt_sail\TimezoneService;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Drupal\Core\Access\CsrfTokenGenerator;
 use Drupal\Core\Controller\ControllerBase;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
+use Drupal\views\Views;
 
 /**
  * Calendar Event Controller.
@@ -318,5 +320,65 @@ $controller->delete($entities);
     // Return access denied for users don't have the permission.
     throw new AccessDeniedHttpException();
   }
+  
+ public function getEvents(){
+     $boat = \Drupal::request()->request->get('filter_boat');
+     $operator = \Drupal::request()->request->get('filter_operator');
+     $events = [];
+     
+     if(!$boat){
+         $boat = 'all';
+     }
+    if(!$operator){
+         $operator = 'all';
+     }
+   
+     $scontroller = \Drupal::entityTypeManager()->getStorage('sail'); 
+    
+  // view michine name user_quick_view
+  $view = Views::getView('sails');
+  $view->setDisplay('rest_export_1');
+   
+   $timezone = date_default_timezone_get();
+  // contextual relationship filter  
+  $view->setArguments([$boat,$operator]);
+  $render_view = $view->render();
+  $eventsdatas = json_decode($render_view['#markup']);
+   $tz = new TimezoneService();
+ $colors = ['#FFFC03', '#CBCBFE', '#FFFDCB', '#3EFFFF'];
+  foreach($eventsdatas as $event){
+     $color =  array_rand($colors, 1);
+      $sail = $scontroller->load($event->id);
+      $val['eid'] = $sail->id->value;
+      $val['id'] =$sail->id->value;
+      $wait_time = $sail->dock->entity->section->entity->wait_time->value;
+       $events[] = [
+         'eid' => $event->id,
+         'id' => $event->id,
+         'backgroundColor' => $colors[$color],
+         'title' => theme_sail_title($sail),
+         'titlem' => $sail->label->value,
+         'des' => theme_sail_des($sail, $val),
+         'start' => $event->field_departure_time,
+         'end' =>    $tz->addtimefromdock($event->field_departure_time,$timezone,"+$wait_time minutes" ),
+         'resourceIds' => [$event->dock],
+         'durationEditable' => FALSE,
+     ];
+  }
+     return new JsonResponse($events);
+ }
+ 
+ public function getDocks(){
+     $view = Views::getView('export_docks');
+  $view->setDisplay('rest_export_1');
+  $section = 1;
+  $section = \Drupal::request()->request->get('filter_section');
+
+  $view->setArguments([$section]);
+  $render_view = $view->render();
+  $eventsdatas = json_decode($render_view['#markup']);
+    return new JsonResponse($eventsdatas);
+ }
+ 
 
 }

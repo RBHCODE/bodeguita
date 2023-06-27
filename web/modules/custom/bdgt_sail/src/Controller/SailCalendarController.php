@@ -54,34 +54,7 @@ class SailCalendarController extends ControllerBase {
     );
   }
   
-  /**
-   * {@inheritdoc}
-   */
-  public function manageStudents() {
-	$form['form'] = $this->formBuilder()->getForm('Drupal\dn_students\Form\StudentForm');
-	$render_array = $this->formBuilder()->getForm('Drupal\dn_students\Form\StudentTableForm','All');
-	   $form['form1'] = $render_array;
-	    $form['form']['#suffix'] = '<div class="pagination">'.getPager().'</div>';
-    return $form;
-  }
-  /**
-   * {@inheritdoc}
-   * Deletes the given student
-   */
-  public function deleteStudentAjax($cid) {
-     $res = \Drupal::database()->query("delete from students where id = :id", array(':id' => $cid)); 
-	// $render_array = \Drupal::formBuilder()->getForm('Drupal\dn_students\Form\StudentTableForm','All');
-	 $render_array = $this->formBuilder->getForm('Drupal\bdgt_sail\Form\StudentTableForm','All');
-	$response = new AjaxResponse();
-	  //$response->addCommand(new HtmlCommand('.result_message',$render_array ));
-	   $response->addCommand(new HtmlCommand('.result_message','' ));
-	   $response->addCommand(new \Drupal\Core\Ajax\AppendCommand('.result_message', $render_array));
-	   $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('.pagination-link', 'removeClass', array('active')));
-	   $response->addCommand(new \Drupal\Core\Ajax\InvokeCommand('.pagination-link:first', 'addClass', array('active')));
-	   
-    return $response;
-
-  }
+  
   
   //editRecurringSailAjax
     public function editRecurringSailAjax($cid=0, $eid=0) {
@@ -102,6 +75,8 @@ class SailCalendarController extends ControllerBase {
       $record = [];
          $fields = \Drupal::service('entity_field.manager')->getFieldDefinitions('sail', 'sail');
         // dump($fields);
+         
+         $dialog_title = 'Add New Sail';
          if($cid){
              $scontroller = \Drupal::entityTypeManager()->getStorage('sail');
              $sail = $scontroller->load($cid);
@@ -121,6 +96,8 @@ class SailCalendarController extends ControllerBase {
              $record['start'] = new DrupalDateTime($starttime) ;
              $record['end'] = new DrupalDateTime($endtime);
              $record['permanant'] = $sail->field_permanent->value;
+             $dialog_title = "Edit  Sail ".$sail->label->value;
+              
             
             // dump($tz);
              
@@ -130,7 +107,7 @@ class SailCalendarController extends ControllerBase {
 	 $render_array = \Drupal::formBuilder()->getForm('Drupal\bdgt_sail\Form\sailFormAjax',$record);
 	 //$render_array['#attached']['library'][] = 'dn_students/global_styles';
 	$response = new AjaxResponse();
-	 $response->addCommand(new OpenModalDialogCommand('Edit Sail', $render_array, ['width' => '800']));
+	 $response->addCommand(new OpenModalDialogCommand($dialog_title, $render_array, ['width' => '500']));
 	 
     return $response;
   }

@@ -9,6 +9,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\content_moderation\Entity\ContentModerationState;
 use Drupal\media\Entity\Media;
 use Drupal\image\Entity\ImageStyle;
+use Drupal\user\Entity\User;
 /**
  * Implements hook_form_system_theme_settings_alter() for settings form.
  *
@@ -35,16 +36,37 @@ function bodeguita_form_system_theme_settings_alter(&$form, FormStateInterface $
 
 function bodeguita_preprocess_views_view_fullcalendar(array &$variables) {
     $view = $variables['view'];
+    $user = User::load(\Drupal::currentUser()->id());
+    if (!$user->user_picture->isEmpty()) {
+   $uri = $user->user_picture->entity->getFileUri();
+   $displayImg = file_create_url($uri);
+   $style = ImageStyle::load('thumbnail');
+   $image_uri = $style->buildUri($uri);
+   $smallImg = file_create_url($image_uri);
+}else{
+    $field = \Drupal\field\Entity\FieldConfig::loadByName('user', 'user', 'user_picture');
+$default_image = $field->getSetting('default_image');
+$file = \Drupal::service('entity.repository')->loadEntityByUuid('file', $default_image['uuid']);
+
+$uri = $file->getFileUri();
+$style = ImageStyle::load('thumbnail');
+   $image_uri = $style->buildUri($uri);
+   $smallImg = file_create_url($image_uri);
+}
+    $variables['user'] = $user;
+    $variables['user_profile'] = $smallImg;
     // View index.
- 
+    $style = $view->style_plugin;
+    $options = $style->options;
     $tz = new TimezoneService();
     $fields = $view->field;
+    $start_field = $options['start'];
     $start_field_option = $fields[$start_field]->options;
     $timezone = !empty($start_field_option['settings']['timezone']) ?
     $start_field_option['settings']['timezone'] : date_default_timezone_get();
     
   // Fullcalendar View preprocess service.
-  $variables['#attached']['library'][] = 'dn_students/dn_students';  
+  //$variables['#attached']['library'][] = 'dn_students/dn_students';  
     // override calendar view js file
 if (($k = array_search('fullcalendar_view/fullcalendar', $variables['#attached']['library'])) !== false) {
      $variables['#attached']['library'][$k] = 'bdgt_sail/fullcalendar';
@@ -64,9 +86,9 @@ if(isset($opsarray['defaultDate'])) unset($opsarray['defaultDate']);
 //        ];
 
  $opsarray['headerToolbar'] = [
-          'left' => $opsarray['header']['left'],
+          'left' =>'alto',
           'center' => 'title',
-        'right' => ''
+        'right' => 'dayGridMonth,timeGridWeek,resourceTimeGridDay,prev,next today'
         ];
  
 // $opsarray['headerToolbar'] = [
@@ -85,6 +107,8 @@ if(isset($opsarray['defaultDate'])) unset($opsarray['defaultDate']);
      unset($opsarray['maxTime']);
  }
  $opsarray['allDaySlot'] = false;
+ $opsarray['nowIndicator'] = true;
+ $opsarray['now'] = date("Y-m-d\TH:i:s", time());
  $opsarray['schedulerLicenseKey'] = 'CC-Attribution-NonCommercial-NoDerivatives';
  $opsarray['initialView'] = 'resourceTimeGridDay';
  unset($opsarray['defaultView']);
@@ -131,7 +155,7 @@ foreach($events as $key=> &$val){
 }
 
 
-$opsarray['events'] = $events;
+$opsarray['events'] = [];
 //dump($opsarray);
 $nids = \Drupal::entityQuery('dock')
    
@@ -142,7 +166,10 @@ $cdocks = [];
 foreach($docks as $dock){
     $cdocks[]= ['id'=>$dock->id->value, 'title'=> 'MUELLI '.$dock->label->value];
 }
-$opsarray['resources'] = $cdocks;
+$render_array = \Drupal::formBuilder()->getForm('Drupal\bdgt_sail\Form\SailFilterForm',[]);
+$filter_form['form'] = $render_array;
+$variables['sail_filter_form'] = $filter_form;
+// $opsarray['resources'] = $cdocks;
 $variables['#attached']['drupalSettings']['fullCalendarView'][$ckey]['calendar_options'] = json_encode($opsarray);
 $doptions = $cval['dialog_options'];
 $dopsarray = json_decode($doptions, true);
@@ -165,34 +192,7 @@ $variables['#attached']['drupalSettings']['fullCalendarView'][$ckey]['dialog_opt
 
 function bodeguita_library_info_alter(array &$libraries, $module) {
   if ('fullcalendar_view' == $module) {
-    // Use CDN instead of all local missing libraries.
-    // JSFrame.js
-//    $cdn_library = _fullcalendar_view_use_cdn_full_path($libraries, 'libraries.jsframe', 'js');
-//    if ($cdn_library) {
-//      $libraries['libraries.jsframe']['js'] = $cdn_library;
-//    }
-//    // Moment.js
-//    $cdn_library = _fullcalendar_view_use_cdn_full_path($libraries, 'libraries.moment', 'js');
-//    if ($cdn_library) {
-//      $libraries['libraries.moment']['js'] = $cdn_library;
-//    }
-//    // RRule js.
-//    $cdn_library = _fullcalendar_view_use_cdn_full_path($libraries, 'libraries.rrule', 'js');
-//    if ($cdn_library) {
-//      $libraries['libraries.rrule']['js'] = $cdn_library;
-//    }
-//    // Fullcalendar default theme.
-//    $cdn_library = _fullcalendar_view_use_cdn($libraries, 'libraries.fullcalendar-theme', 'css');
-//    if ($cdn_library) {
-//      $libraries['libraries.fullcalendar-theme']['css']['component'] = $cdn_library;
-//    }
-//    // Fullcalendar js.
-//    $cdn_library = _fullcalendar_view_use_cdn($libraries, 'libraries.fullcalendar', 'js');
-//    if ($cdn_library) {
-//      $libraries['libraries.fullcalendar']['js'] = $cdn_library;
-//    }
-      
-      //dump($libraries['libraries.fullcalendar']);
+   
       $libraries['libraries.fullcalendar']['js']['https://cdn.jsdelivr.net/npm/fullcalendar-scheduler@6.1.8/index.global.min.js']= ['type'=> 'external', 'minified'=>true];
   }
 }

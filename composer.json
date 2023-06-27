@@ -33,9 +33,10 @@
         "drupal/calendar": "^1.0@alpha",
         "drupal/fullcalendar_view": "^5.1",
         "drupal/twig_tweak": "^3.2",
-        "drupal/chosen": "^4.0",
         "drupal/backup_migrate": "^5.0",
-        "drupal/smart_date": "^4.0"
+        "drupal/smart_date": "^4.0",
+        "drupal/chosen": "^4.0",
+        "oomphinc/composer-installers-extender": "^2.0"
     },
     "require-dev": {
         "drupal/core-dev": "^9.2",
@@ -48,7 +49,7 @@
     "prefer-stable": true,
     "extra": {
         "merge-plugin": {
-            "include": ["web/modules/contrib/timefield/composer.libraries.json"]
+            "include": ["web/modules/contrib/timefield/composer.libraries.json", "web/modules/contrib/chosen/composer.libraries.json"]
         },
         "drupal-scaffold": {
             "locations": {
