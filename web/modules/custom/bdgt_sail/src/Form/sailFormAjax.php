@@ -32,7 +32,7 @@ class sailFormAjax extends FormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state,$record = NULL) {
-
+$triggering_element = $form_state->getTriggeringElement();
     $allowedValues = [];
 $entityType = 'sail';
 //$fieldName = 'field_sail_status';
@@ -68,19 +68,35 @@ $entityType = 'sail';
         
     $form['operator'] = [
     '#type' => 'entity_autocomplete',
-     '#required' => true,
+    '#required' => true,
     '#target_type' => 'operator',
     '#title' => $this->t('Operator'),
+    '#ajax' => [
+        'callback' => [$this, 'reloadBoat'],
+        'event' => 'change',
+        'wrapper' => 'boat-field-wrapper',
+      ],
     '#placeholder' => $this->t('Type name of agency.'),
     '#default_value' =>(isset($record['operator'])) ? $record['operator'] : [],
     '#tags' => TRUE,    
    
 ];
     
+     $nids = \Drupal::entityQuery('boat')
+    ->execute();
+$controller = \Drupal::entityTypeManager()->getStorage('boat');
+$boats = $controller->loadMultiple($nids);
+$allowedValues = [];
+foreach($boats as $boat){
+    $allowedValues[$boat->id->value]= $boat->label->value;
+}
+    
      $form['boat'] = [
-    '#type' => 'entity_autocomplete',
-    '#target_type' => 'boat',
+    '#type' => 'select',
+     '#options' => $allowedValues,
     '#required' => true,
+    '#prefix' => '<div id="boat-field-wrapper">',
+    '#suffix' => '</div>',     
     '#title' => $this->t('Boat'),
     '#placeholder' => $this->t('Type name of boat.'),     
     '#description' => $this->t('Select a Boat.'),
@@ -191,6 +207,41 @@ $entityType = 'sail';
 
   }
   
+  
+  public function reloadBoats($operator){
+       $response = new AjaxResponse();
+             $response->addCommand(new OpenModalDialogCommand("Success!", "<pre>".print_r($operator, true)."<pre>", ['width' => 800]));
+     return $response;
+           $nids = \Drupal::entityQuery('boat')
+    ->execute();
+$controller = \Drupal::entityTypeManager()->getStorage('boat');
+$boats = $controller->loadMultiple($nids);
+$allowedValues = [];
+foreach($boats as $boat){
+    $allowedValues[$boat->id->value]= $boat->label->value;
+}
+  }
+  
+   public function reloadBoat(array $form, FormStateInterface $form_state) {
+       $field = $form_state->getValues();
+       $operatorid  = $field['operator'][0]['target_id'];
+       if($operatorid){
+           $nids = \Drupal::entityQuery('boat')
+           ->condition('operator', $operatorid)      
+    ->execute();
+$controller = \Drupal::entityTypeManager()->getStorage('boat');
+$boats = $controller->loadMultiple($nids);
+$allowedValues = [];
+foreach($boats as $boat){
+    $allowedValues[$boat->id->value]= $boat->label->value;
+}
+       }
+       $form['boat']['#options'] = $allowedValues;
+      
+    return $form['boat'];
+  }
+
+  
    /**
    * {@inheritdoc}
    */
@@ -211,6 +262,9 @@ $entityType = 'sail';
     else {
 		
 	$field = $form_state->getValues();
+        
+//           $response->addCommand(new OpenModalDialogCommand("Success!", '<pre>'.print_r($field, true).'</pre>', ['width' => 800]));
+//      return $response;
 	
         $saildId ='';
         $sid = (isset($field['id'])) ? $field['id'] : 0;
@@ -230,7 +284,7 @@ $entityType = 'sail';
           ];
          $sail = $scontroller->create($node);
        }
-        $sail->boat->target_id = $field['boat'][0]['target_id'];
+        $sail->boat->target_id = $field['boat'];
         $sail->dock->target_id = $field['dock'][0]['target_id'];
         $sail->operator->target_id = $field['operator'][0]['target_id'];
         $sail->field_codigo->value = $field['codigo'];

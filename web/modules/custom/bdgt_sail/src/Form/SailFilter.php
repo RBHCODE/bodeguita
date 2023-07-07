@@ -19,7 +19,7 @@ use Drupal\Core\Render\Markup;
 /**
  * Provides the form for edit students.
  */
-class SailFilterForm extends FormBase {
+class SailFilter extends FormBase {
 
   /**
    * {@inheritdoc}
@@ -59,13 +59,13 @@ $sectioncontroller = \Drupal::entityTypeManager()->getStorage('section');
 		  '#default_value' => (isset($record['operator_id'])) ? $record['operator_id'] : '',
 		];
    
-    $form['section_id'] = [
-		  '#type' => 'hidden',
-		  '#attributes' => array(
-             'class' => ['txt-class'],
-           ),
-		  '#default_value' => 1,
-		];
+//    $form['section_id'] = [
+//		  '#type' => 'hidden',
+//		  '#attributes' => array(
+//             'class' => ['txt-class'],
+//           ),
+//		  '#default_value' => 1,
+//		];
    $form['topwrap'] = array(
   '#type' => 'container',
   '#attributes' => array('class' => array('container-topwrap')),
@@ -75,7 +75,7 @@ $sectioncontroller = \Drupal::entityTypeManager()->getStorage('section');
   '#type' => 'container',
   '#attributes' => array('class' => array('container-inline' , 'option-box flex-1' , 'd-flex')),
 );    
-  $icon =  Markup::create('<div><i class="bi bi-building-check"></i>');
+
     $form['topwrap']['basic']['filter_operator'] = [
     '#type' => 'entity_autocomplete',
      '#required' => false,
@@ -124,14 +124,43 @@ $sectioncontroller = \Drupal::entityTypeManager()->getStorage('section');
   '#attributes' => array('class' => array('container-datewrap' , 'option-box d-flex  flex-1')),
 ); 
 
- $form['topwrap']['datewrap']['filter_section'] = [
-    '#type' => 'entity_autocomplete',
-    '#target_type' => 'section',
-    '#placeholder' => 'Section',
-    '#title_display' => 'invisible',
-    '#required' => false,
-    '#title' => $this->t('Section'),
-    '#ajax' => array(
+// $form['topwrap']['datewrap']['filter_section'] = [
+//    '#type' => 'entity_autocomplete',
+//    '#target_type' => 'section',
+//    '#placeholder' => 'Section',
+//    '#title_display' => 'invisible',
+//    '#required' => false,
+//    '#title' => $this->t('Section'),
+//    '#ajax' => array(
+//          'callback' => array($this, 'filterSailData'),
+//          'event' => 'change',
+//        ),
+//    '#attributes' => [
+//        'class' => [
+//          'use-ajax',
+//        ],
+//    ],
+//    '#default_value' =>$section,
+//    '#tags' => TRUE,    
+//   
+//]; 
+ 
+ $nids = \Drupal::entityQuery('section')
+    ->execute();
+$controller = \Drupal::entityTypeManager()->getStorage('section');
+$sections = $controller->loadMultiple($nids);
+$allowedValues = [];
+foreach($sections as $section){
+    $allowedValues[$section->id->value]= $section->label->value;
+}
+ 
+         $form['topwrap']['datewrap']['section_id'] = [
+          '#type' => 'select',
+          '#title_display' => 'invisible',
+          '#required' => false,
+          '#title' => $this
+            ->t('Select Status'),
+          '#ajax' => array(
           'callback' => array($this, 'filterSailData'),
           'event' => 'change',
         ),
@@ -140,10 +169,9 @@ $sectioncontroller = \Drupal::entityTypeManager()->getStorage('section');
           'use-ajax',
         ],
     ],
-    '#default_value' =>$section,
-    '#tags' => TRUE,    
-   
-];    
+          '#default_value' =>(isset($record['section'])) ? $record['section'] : 1,
+          '#options' => $allowedValues,
+        ];
     
     $form['topwrap']['datewrap']['filter_start'] =
       [
@@ -205,9 +233,11 @@ $sectioncontroller = \Drupal::entityTypeManager()->getStorage('section');
    public function filterSailData(array $form, FormStateInterface $form_state) {
     $response = new AjaxResponse();
     $field = $form_state->getValues();
+//     $response->addCommand(new OpenModalDialogCommand("Success!", "<pre>".print_r($field, true)."<pre>", ['width' => 800]));
+//     return $response;
       $boat_id = $field['filter_boat'][0]['target_id'];
       $operator_id = $field['filter_operator'][0]['target_id'];
-      $section_id = $field['filter_section'][0]['target_id'];
+      $section_id = $field['section_id'];
     // If there are any form errors, re-display the form.
     if ($form_state->hasAnyErrors()) {
       $response->addCommand(new ReplaceCommand('#form-div-filter', $form));

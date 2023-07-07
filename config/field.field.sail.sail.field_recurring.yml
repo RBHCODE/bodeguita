@@ -1,0 +1,30 @@
+uuid: 7b54c5bd-8028-402c-9c61-5f85306c2544
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.sail.field_recurring
+    - node.type.recurring_sail
+  module:
+    - bdgt_sail
+id: sail.sail.field_recurring
+field_name: field_recurring
+entity_type: sail
+bundle: sail
+label: Recurring
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      recurring_sail: recurring_sail
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

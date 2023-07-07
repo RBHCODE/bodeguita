@@ -1,0 +1,81 @@
+uuid: b051d4b1-0132-4fdc-8ab2-dfbd4dd218ef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.recurring_sail.body
+    - field.field.node.recurring_sail.field_boat
+    - field.field.node.recurring_sail.field_departure_time_recurring
+    - field.field.node.recurring_sail.field_dock
+    - field.field.node.recurring_sail.field_operator
+    - field.field.node.recurring_sail.field_status
+    - node.type.recurring_sail
+  module:
+    - smart_date
+id: node.recurring_sail.default
+targetEntityType: node
+bundle: recurring_sail
+mode: default
+content:
+  field_boat:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_departure_time_recurring:
+    type: smartdate_inline
+    weight: 4
+    region: content
+    settings:
+      modal: false
+      default_duration: 60
+      default_duration_increments: |-
+        30
+        60|1 hour
+        90
+        120|2 hours
+        custom
+      show_extra: false
+      hide_date: true
+      allday: true
+      separator: to
+    third_party_settings: {  }
+  field_dock:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_operator:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_status:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  body: true
+  created: true
+  path: true
+  promote: true
+  status: true
+  sticky: true
+  uid: true

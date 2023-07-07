@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.island.island.field_image
+    - field.field.island.island.field_photo
     - image.style.thumbnail
   module:
     - bdgt_core
@@ -22,7 +22,7 @@ content:
       rows: 5
       placeholder: ''
     third_party_settings: {  }
-  field_image:
+  field_photo:
     type: image_image
     weight: 3
     region: content

@@ -295,7 +295,7 @@ and open the template in the editor.
     padding-top: 9px;
 }
 
-#form-div-filter .form-type-entity-autocomplete{
+#form-div-filter .form-type-entity-autocomplete,#form-div-filter  .js-form-item-section-id{
     background: url(../images/operador.svg) left center no-repeat;
     padding-left: 50px;
     background-size: 30px;

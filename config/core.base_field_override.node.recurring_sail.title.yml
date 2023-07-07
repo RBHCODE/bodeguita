@@ -1,0 +1,18 @@
+uuid: 94ab5e4e-ec49-40a2-9a21-c6fbebb772be
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.recurring_sail
+id: node.recurring_sail.title
+field_name: title
+entity_type: node
+bundle: recurring_sail
+label: Label
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

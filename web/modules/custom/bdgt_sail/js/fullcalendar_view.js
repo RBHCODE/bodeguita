@@ -619,7 +619,7 @@ function formatAMPM(date) {
     // Your code here.
    $('[name="boat_id"]').val(b);
    $('[name="operator_id"]').val(o);
-   if(s)  $('[name="section_id"]').val(s);
+  // if(s)  $('[name="section_id"]').val(s);
    drupalSettings.calendar[0].refetchResources();
   drupalSettings.calendar[0].refetchEvents();
    setSection();

@@ -1,0 +1,22 @@
+uuid: d22b9b02-1c82-4042-8571-2fbbea7b317c
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bodeguita
+_core:
+  default_config_hash: NjcxOBrPOiK5-38t56DwFBDVY4yer7YSlbRWXFuHe7A
+id: bodeguita_breadcrumbs
+theme: bodeguita
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

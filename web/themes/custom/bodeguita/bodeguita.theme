@@ -166,7 +166,7 @@ $cdocks = [];
 foreach($docks as $dock){
     $cdocks[]= ['id'=>$dock->id->value, 'title'=> 'MUELLI '.$dock->label->value];
 }
-$render_array = \Drupal::formBuilder()->getForm('Drupal\bdgt_sail\Form\SailFilterForm',[]);
+$render_array = \Drupal::formBuilder()->getForm('Drupal\bdgt_sail\Form\SailFilter');
 $filter_form['form'] = $render_array;
 $variables['sail_filter_form'] = $filter_form;
 // $opsarray['resources'] = $cdocks;

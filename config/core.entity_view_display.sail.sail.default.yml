@@ -3,13 +3,17 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.sail.sail.field_departure_date
+    - field.field.sail.sail.field_codigo
     - field.field.sail.sail.field_departure_time
+    - field.field.sail.sail.field_permanent
+    - field.field.sail.sail.field_recurring
+    - field.field.sail.sail.field_sail_status
+    - field.field.sail.sail.field_status
   module:
     - bdgt_sail
     - datetime
+    - options
     - text
-    - timefield
 id: sail.sail.default
 targetEntityType: sail
 bundle: sail
@@ -22,7 +26,7 @@ content:
       timezone_override: ''
       format_type: medium
     third_party_settings: {  }
-    weight: 7
+    weight: 8
     region: content
   boat:
     type: entity_reference_label
@@ -36,15 +40,6 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 0
-    region: content
-  departure_date:
-    type: datetime_default
-    label: above
-    settings:
-      timezone_override: ''
-      format_type: medium
-    third_party_settings: {  }
-    weight: 9
     region: content
   departure_time:
     type: datetime_default
@@ -60,7 +55,7 @@ content:
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 8
+    weight: 9
     region: content
   dock:
     type: entity_reference_label
@@ -70,27 +65,55 @@ content:
     third_party_settings: {  }
     weight: 4
     region: content
-  field_departure_date:
+  field_codigo:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_departure_time:
     type: datetime_default
     label: above
     settings:
       timezone_override: ''
       format_type: medium
     third_party_settings: {  }
-    weight: 11
+    weight: 10
     region: content
-  field_departure_time:
-    type: timefield_default_formatter
+  field_permanent:
+    type: boolean
     label: above
     settings:
-      display_format:
-        hour: g
-        minute: i
-        separator: ':'
-        period: a
-        periodSeparator: ''
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
     third_party_settings: {  }
-    weight: 10
+    weight: 13
+    region: content
+  field_recurring:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  field_sail_status:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_status:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 14
     region: content
   label:
     type: string
@@ -123,7 +146,7 @@ content:
       thousand_separator: ''
       prefix_suffix: true
     third_party_settings: {  }
-    weight: 6
+    weight: 7
     region: content
 hidden:
   created: true

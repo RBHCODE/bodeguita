@@ -1,0 +1,19 @@
+uuid: 92c27adb-b95d-4ea8-88ae-c8503d9bb76f
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - smart_date
+id: node.field_departure_time_recurring
+field_name: field_departure_time_recurring
+entity_type: node
+type: smartdate
+settings: {  }
+module: smart_date
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

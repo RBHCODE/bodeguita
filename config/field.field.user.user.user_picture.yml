@@ -32,9 +32,9 @@ settings:
   title_field: false
   title_field_required: false
   default_image:
-    uuid: null
+    uuid: eb3d3d97-feaf-44aa-8c0b-9cbfd6e2c934
     alt: ''
     title: ''
-    width: null
-    height: null
+    width: 512
+    height: 512
 field_type: image

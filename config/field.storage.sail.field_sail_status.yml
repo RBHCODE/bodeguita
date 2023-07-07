@@ -1,0 +1,39 @@
+uuid: 787c5171-08a3-4aa9-9b01-ff78cec59442
+langcode: en
+status: true
+dependencies:
+  module:
+    - bdgt_sail
+    - options
+id: sail.field_sail_status
+field_name: field_sail_status
+entity_type: sail
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: Draft
+      label: Draft
+    -
+      value: Proposed
+      label: Proposed
+    -
+      value: Approved
+      label: Approved
+    -
+      value: 'In Dock'
+      label: 'In Dock'
+    -
+      value: Delayed
+      label: Delayed
+    -
+      value: Cancelled
+      label: Cancelled
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

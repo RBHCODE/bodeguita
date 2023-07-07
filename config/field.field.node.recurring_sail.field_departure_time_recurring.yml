@@ -1,0 +1,33 @@
+uuid: bfca841d-b05f-4477-871c-57aa1ef3d326
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_departure_time_recurring
+    - node.type.recurring_sail
+  module:
+    - smart_date
+    - smart_date_recur
+third_party_settings:
+  smart_date_recur:
+    allow_recurring: true
+    month_limit: 2
+id: node.recurring_sail.field_departure_time_recurring
+field_name: field_departure_time_recurring
+entity_type: node
+bundle: recurring_sail
+label: 'Departure Time'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    default_duration: 0
+    default_duration_increments: "0|  No end\r\n29| 30 minutes\r\n59|1 hour\r\n89|90 minutes\r\n"
+    default_date_type: now
+    default_date: ''
+    min: ''
+    max: ''
+default_value_callback: ''
+settings: {  }
+field_type: smartdate

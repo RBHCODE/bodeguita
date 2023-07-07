@@ -1,0 +1,24 @@
+uuid: b1576751-c2f1-43dd-8221-9d8744093bca
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.sail.field_permanent
+  module:
+    - bdgt_sail
+id: sail.sail.field_permanent
+field_name: field_permanent
+entity_type: sail
+bundle: sail
+label: Permanent
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

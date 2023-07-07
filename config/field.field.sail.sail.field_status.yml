@@ -1,0 +1,30 @@
+uuid: 48179c80-ef1f-4439-9b74-4c55e907d40c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.sail.field_status
+    - taxonomy.vocabulary.sail_
+  module:
+    - bdgt_sail
+id: sail.sail.field_status
+field_name: field_status
+entity_type: sail
+bundle: sail
+label: Status
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      sail_: sail_
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

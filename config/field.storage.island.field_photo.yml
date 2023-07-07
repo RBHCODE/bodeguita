@@ -1,0 +1,30 @@
+uuid: 756e09f9-1f10-40e2-bfc6-e83d89027b7c
+langcode: en
+status: true
+dependencies:
+  module:
+    - bdgt_core
+    - file
+    - image
+id: island.field_photo
+field_name: field_photo
+entity_type: island
+type: image
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: public
+  default_image:
+    uuid: 8b6c49aa-8473-489d-8388-60ff5146ac2c
+    alt: ''
+    title: ''
+    width: 1600
+    height: 1600
+module: image
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

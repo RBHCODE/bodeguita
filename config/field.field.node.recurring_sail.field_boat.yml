@@ -1,0 +1,27 @@
+uuid: 3fb0ace0-fb58-46e6-b5eb-9a0b9fc2edf8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_boat
+    - node.type.recurring_sail
+id: node.recurring_sail.field_boat
+field_name: field_boat
+entity_type: node
+bundle: recurring_sail
+label: Boat
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: business_rules_views
+  handler_settings:
+    business_rules_view:
+      view_name: boat_options
+      display_name: entity_reference_1
+      parent_field: field_operator
+      reference_parent_by_uuid: false
+      arguments: {  }
+field_type: entity_reference

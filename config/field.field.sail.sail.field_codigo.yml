@@ -1,0 +1,20 @@
+uuid: 4d08de3b-a755-41f1-b6ea-ad7db659a704
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.sail.field_codigo
+  module:
+    - bdgt_sail
+id: sail.sail.field_codigo
+field_name: field_codigo
+entity_type: sail
+bundle: sail
+label: Codigo
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

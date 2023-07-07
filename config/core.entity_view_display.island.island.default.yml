@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.island.island.field_image
+    - field.field.island.island.field_photo
   module:
     - bdgt_core
     - image
@@ -20,7 +20,7 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
-  field_image:
+  field_photo:
     type: image
     label: above
     settings:

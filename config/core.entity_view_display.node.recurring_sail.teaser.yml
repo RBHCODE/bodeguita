@@ -1,0 +1,40 @@
+uuid: acc66230-70bb-4148-a0a0-c1279169620b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.recurring_sail.body
+    - field.field.node.recurring_sail.field_boat
+    - field.field.node.recurring_sail.field_departure_time_recurring
+    - field.field.node.recurring_sail.field_dock
+    - field.field.node.recurring_sail.field_operator
+    - field.field.node.recurring_sail.field_status
+    - node.type.recurring_sail
+  module:
+    - text
+    - user
+id: node.recurring_sail.teaser
+targetEntityType: node
+bundle: recurring_sail
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_boat: true
+  field_departure_time_recurring: true
+  field_dock: true
+  field_operator: true
+  field_status: true

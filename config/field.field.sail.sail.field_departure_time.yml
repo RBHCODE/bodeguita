@@ -1,4 +1,4 @@
-uuid: 0856cb37-66a2-4f66-a395-f76f8bcd561c
+uuid: 4507ff6e-bea2-4490-94d3-93d9d3a14114
 langcode: en
 status: true
 dependencies:
@@ -6,19 +6,16 @@ dependencies:
     - field.storage.sail.field_departure_time
   module:
     - bdgt_sail
-    - timefield
+    - datetime
 id: sail.sail.field_departure_time
 field_name: field_departure_time
 entity_type: sail
 bundle: sail
-label: 'Departure Time'
+label: 'Departure time'
 description: ''
 required: false
 translatable: false
 default_value: {  }
 default_value_callback: ''
-settings:
-  totime: ''
-  weekly_summary: 0
-  weekly_summary_with_label: 0
-field_type: timefield
+settings: {  }
+field_type: datetime

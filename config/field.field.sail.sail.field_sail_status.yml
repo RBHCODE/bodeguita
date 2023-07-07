@@ -1,0 +1,21 @@
+uuid: 03dfcd2d-fa70-457c-a428-3cab74ce2941
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.sail.field_sail_status
+  module:
+    - bdgt_sail
+    - options
+id: sail.sail.field_sail_status
+field_name: field_sail_status
+entity_type: sail
+bundle: sail
+label: 'Sail status'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

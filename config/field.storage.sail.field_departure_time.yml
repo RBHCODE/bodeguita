@@ -1,16 +1,17 @@
-uuid: 251c4699-3f3e-4cb1-a066-f536b7e602f3
+uuid: 30f705df-88be-43dc-a212-19d19fde9abb
 langcode: en
 status: true
 dependencies:
   module:
     - bdgt_sail
-    - timefield
+    - datetime
 id: sail.field_departure_time
 field_name: field_departure_time
 entity_type: sail
-type: timefield
-settings: {  }
-module: timefield
+type: datetime
+settings:
+  datetime_type: datetime
+module: datetime
 locked: false
 cardinality: 1
 translatable: true

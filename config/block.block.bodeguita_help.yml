@@ -11,7 +11,7 @@ _core:
 id: bodeguita_help
 theme: bodeguita
 region: top_header
-weight: -7
+weight: 0
 provider: null
 plugin: help_block
 settings:

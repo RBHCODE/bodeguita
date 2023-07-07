@@ -9,6 +9,7 @@ dependencies:
     - field.field.node.product.field_price
     - field.field.node.product.field_product_image
     - field.field.node.product.field_subtitle
+    - image.style.medium
     - node.type.product
   module:
     - image
@@ -49,7 +50,7 @@ content:
     label: hidden
     settings:
       image_link: ''
-      image_style: ''
+      image_style: medium
       image_loading:
         attribute: lazy
     third_party_settings: {  }
