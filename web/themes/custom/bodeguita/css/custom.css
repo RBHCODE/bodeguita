@@ -7,7 +7,16 @@ and open the template in the editor.
     Created on : Jun 2, 2023, 2:14:24 AM 2EBCB2
     Author     : ceo
 */
+.dialog-off-canvas-main-canvas{
+    background: #F6F6F6;
+}
+.node--view-mode-card{
+    background: #fff;
+}
 
+.page-view-products #block-bodeguita-page-title{
+    display: none;
+}
  .fc-time-grid .fc-slats td, .fc .fc-timegrid-slot{
      height: 5em !important;
  }
@@ -439,4 +448,115 @@ and open the template in the editor.
 
 .ui-dialog{
     top: 150px !important;
+}
+
+
+
+
+
+
+
+.container .header-right{
+    width: 122px;
+    height: 94px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    background: #be1f1f;
+}
+
+.Destinos{
+    text-align: center;
+    color: #17BBB2;
+    font-family: Ridley Grotesk;
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+#header-left{
+    width: 100%;
+    flex:4;
+    display:flex;
+    border-radius: 8px;
+    background: #FFF;
+    box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.10);
+    justify-content: space-between;
+    margin-top: 30px;
+    margin-bottom: 31px;
+
+}
+
+
+.timer{
+    color: #E63F3F;
+}
+
+#main{
+    background: #F6F6F6;
+    padding:42px 120px;
+}
+
+.header_bottom{
+    padding:  25px 0;
+    background: #F6F6F6;
+}
+
+
+.bgcal1{
+
+    background-image: url(../images/aa.svg);
+    background-repeat: no-repeat;
+    width: 32px;
+    height: 10px;
+}
+
+.bgcal2{
+
+    background-image: url(../images/dd.svg);
+    background-repeat: no-repeat;
+    width: 14px;
+    height: 13px;
+}
+.bgcal3{
+
+    background-image: url(../images/cc.svg);
+    background-repeat: no-repeat;
+    width: 15.554px;
+    height: 15.038px;
+}
+
+.bgcal4{
+
+    background-image: url(../images/bb.svg);
+    background-repeat: no-repeat;
+    width: 19px;
+    height: 17px;
+}
+.sc{
+    padding-top: 30px;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.bbg11{
+
+    width: 1210px;
+    height: 168px;
+    flex-shrink: 0;
+    margin-left: 33px;
+}
+.bbg{
+    
+    width: 103px;
+    height: 103px;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 50px;
+    margin: 30px; 
+      
+    border-radius: 3px;
+    background: #F6F6F6;
+    box-shadow: -4px 4px 6px 0px rgba(0, 0, 0, 0.15);
 }

@@ -24,17 +24,25 @@
 We call a macro which calls itself to render the full tree.
 @see http://twig.sensiolabs.org/doc/tags/macro.html
 #}
+
 {{ menus.menu_links(items, attributes, 0) }}
 
 {% macro menu_links(items, attributes, menu_level) %}
   {% import _self as menus %}
   {% if items %}
+
+ 
     {% if menu_level == 0 %}
+    
 <ul{{ attributes.addClass('nav navbar-nav', 'd-flex', 'flex-grow-1 shadow rounded bg-white p-2 justify-content-between')|without('id') }}>
     {% else %}
+    
     <ul class="dropdown-menu">
         {% endif %}
+      
+        
         {% for item in items %}
+         
             {%
                 set classes = [
                 menu_level ? 'dropdown-item' : 'nav-item',
@@ -60,10 +68,12 @@ We call a macro which calls itself to render the full tree.
                         {% if item.below %}
                             {{ link(item.title, item.url, {'class': link_classes, 'data-bs-toggle': 'dropdown', 'aria-expanded': 'false', 'aria-haspopup': 'true' }) }}
                             {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
+                            
                         {% else %}
                             {{ link(item.title, item.url, {'class': link_classes}) }}
                         {% endif %}
-{#                        <span class="cube-item-subtitle text-primary">¿Dónde quieres ir?</span>#}
+                        <span class="cube-item-subtitle text-primary">{{item.url.options['attributes']['title']}}</span>
+                        
                     </div>
                 </div>
             </li>
